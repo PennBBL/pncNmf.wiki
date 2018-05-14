@@ -123,7 +123,7 @@ scp -r username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/masks/ravensM
     d. The system will email you when each job is started and finished.  
     e. The amount of time this will take depends on how busy the cluster is, how quickly each job can be started, how many subjects you have, and how many components NMF is producing. The simplest case (2 components) may take less than one hour, while more computationally demanding cases (30 components) can take more than 12 hours to run.  
 
-## Calculate the reconstruction error
+## Calculate the Reconstruction Error
   
 1. After running a range of components (2-30, evens), you need to calculate the reconstruction error to help you to determine the ideal number of components to use.  
 ```
@@ -168,7 +168,7 @@ scp reconstructionErrorGradient_Ravens.png username@chead.uphs.upenn.edu:/data/j
   CT: 18 (Aris preferred the 18-component solution based on the reconstruction error figures. It is also consistent with his PNAS paper).  
   Ravens: 26 (Aris preferred the 26-component solution based on the reconstruction error figures. It is also consistent with the pncPreterm paper).  
 
-## Format the output
+## Format the Output
 1. Once you've decided on the ideal component number, use the scripts `/cbica/projects/pncNmf/n1396_t1NMF/scripts/formatNmfData_CT.m` and `/cbica/projects/pncNmf/n1396_t1NMF/scripts/formatNmfData_Ravens.m` to convert the .mat output to .csv where each component equals one column (the output will be in `/cbica/projects/pncNmf/n1396_t1NMF/results/CT/NumBases18/OPNMF` or `/cbica/projects/pncNmf/n1396_t1NMF/results/Ravens/NumBases26/OPNMF`).  
 ```
 cd /cbica/projects/pncNmf/n1396_t1NMF/scripts
@@ -199,4 +199,98 @@ scp n1396_Nmf18Bases_CT_bblids.csv username@chead.uphs.upenn.edu:/data/jux/BBL/p
 scp n1396_Nmf26Bases_Ravens_bblids.csv username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/subjectData
 ```  
 4. Merge the NMF components and subject-level data of interest for your individual project.
+
+
+## Split Half Reproducibility  
+
+1. Split the data set into two equal halves for testing reproducibility.  
+   a. Use the script /data/jux/BBL/projects/pncNmf/scripts/SplitHalfSample.rmd to split the file into train and test subsets that are matched on Overall Psychopathology.  
+      1. NOTE: You will need to run this script in RStudio because it is a .rmd file that will output several histograms.  
+      2. Mount the chead drive.  
+      3. Navigate to /data/jux/BBL/projects/pncNmf/scripts in the Mac Finder window.  
+      4. Right click (Mac: control+click) on SplitHalfSample.rmd and choose Open with RStudio.  
+      5. At the top of the script screen, choose Knit -> Knit to Word.  
+      6. This will run the script and create a word doc with the code and histograms that can be saved for future reference.  
+      7. This script will also create four .csv files:  
+         a. bblids only for train and test (for NMF analyses)  
+         b. bblids plus demographics for train and test (for checking whether the groups differ in terms of age, sex, etc.)  
+         NOTE: This split half command will create slightly different results every time, so save your results.  
+2. Run NMF as usual on the train and test sets separately for the ideal component number only (e.g., 18 for CT or 26 for Ravens).  
+3. Calculate the reproducibility between the train and test sets  
+```
+ssh kaczkura@cbica-cluster.uphs.upenn.edu
+```  
+```
+sudo -u pncnmf sudosh
+```  
+```
+cd /cbica/projects/pncNmf/n1396_t1NMF/scripts
+```  
+```
+matlab -nodesktop
+```  
+```
+addpath('/sbia/sbiasfw/external/matlab/extras/nifti/20130306/')
+```
+```
+evaluateReproducibility('/cbica/projects/pncNmf/n1396_t1NMF/results/CT_train','/cbica/projects/pncNmf/n1396_t1NMF/results/CT_test')
+```  
+4. This will produce three split-sample reproducibility figures here: `/cbica/projects/pncNmf/n1396_t1NMF/figures`  
+   a. Adjusted Rand Index
+   b. Mean Inner Product
+   c. Median Inner Product
+5. The main figure to look at is the Adjusted Rand Index (ARI).  
+   NOTE: Previously, Aris was using only the average value between matched components to evaluate reproducibility. This has the disadvantage that the values usually decrease as the number of components increases. Thus, his script also now calculates the Adjusted Rand Index between clustering results obtained from the NMF components (he derives a hard clustering solution by using a winner takes all strategy). This index is adjusted for the chance grouping of elements, thus being insensitive to the number of components used.  
+6. You want to see a high ARI for your chosen cluster solution.  
+
+## Apply NMF Weights To Jacobian Images  
+1. On chead, use the script `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/ResliceDownsampleSmooth_Jacobian.sh` which will:  
+   a. Reslice the Jacobian images to 2mm isotropic with antsapplytransforms (this also downsamples the images to 2mm)  
+   b. And smooth the images (2mm FWHM) using fslmaths  
+2. Zip the files  
+```
+cd /data/jux/BBL/projects/pncNmf/images/Jacobian/Jacobian_ReslicedDownsampledSmoothed2mm
+```  
+```
+tar -cvf n1396_Jacobian_ReslicedDownsampledSmoothed2mm.tar.gz *
+```  
+3. Copy the downsampled/smoothed files to CBICA
+```
+scp -r username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/images/Jacobian/Jacobian_ReslicedDownsampledSmoothed2mm/n1396_Jacobian_ReslicedDownsampledSmoothed2mm.tar.gz /cbica/projects/pncNmf/n1396_t1NMF/images/Jacobian_ReslicedDownsampledSmoothed2mm
+```  
+4. Unzip the files, delete the tar.gz file, and check that all 1396 files were copied over
+```
+tar -xvf n1396_Jacobian_ReslicedDownsampledSmoothed2mm.tar.gz
+```  
+```
+rm n1396_Jacobian_ReslicedDownsampledSmoothed2mm.tar.gz
+```  
+```
+ls -1 | wc -l
+```  
+5. Get a list of the file paths using the script /cbica/projects/pncNmf/n1396_t1NMF/scripts/GetFilePaths_jacobian.sh on CBICA.  
+   a. Make sure the bblids are in the same order as the CT NMF results.
+6. Apply the NMF weights to the images (calculateComponentWeightedAverageNIFTI(dataList,resultsDir,numBases))
+   a. Make sure to save any prior outputs of "cmpWeightedAverageNumBases_18.csv" with a new name, otherwise running this function again will overwrit\
+e prior output.
+
+cd /cbica/projects/pncNmf/n1396_t1NMF/scripts
+matlab -nodesktop
+addpath('/sbia/sbiasfw/external/matlab/extras/nifti/20130306/')
+calculateComponentWeightedAverageNIFTI('/cbica/projects/pncNmf/n1396_t1NMF/subjectData/n1396_JacobianPaths.csv','/cbica/projects/pncNmf/n1396_t1NMF/r\
+esults/CT/',18)
+calculateComponentWeightedAverageNIFTI('/cbica/projects/pncNmf/n1396_t1NMF/subjectData/n1396_RavensPaths.csv','/cbica/projects/pncNmf/n1396_t1NMF/res\
+ults/CT/',18)
+7. Copy the output back to chead
+
+scp -r cmpWeightedAverageNumBases_18_ravens.csv akaczkurkin@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/subjectData/
+
+8. Use the script "MergeJacSubjData.R" or "MergeNewRavensSubjData.R" (e.g., in /data/jux/BBL/projects/pncT1AcrossDisorder/scripts/pncT1Bifactors) whi\
+ch will:
+   a. Load the subject level data and weighted output.
+   b. Shorten the first variable to be scanid only.
+   c. Rename the variables.
+   d. Make the new variables numeric.
+   e. Merge and save the data.
+
 
