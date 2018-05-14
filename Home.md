@@ -268,29 +268,35 @@ rm n1396_Jacobian_ReslicedDownsampledSmoothed2mm.tar.gz
 ```
 ls -1 | wc -l
 ```  
-5. Get a list of the file paths using the script /cbica/projects/pncNmf/n1396_t1NMF/scripts/GetFilePaths_jacobian.sh on CBICA.  
-   a. Make sure the bblids are in the same order as the CT NMF results.
-6. Apply the NMF weights to the images (calculateComponentWeightedAverageNIFTI(dataList,resultsDir,numBases))
-   a. Make sure to save any prior outputs of "cmpWeightedAverageNumBases_18.csv" with a new name, otherwise running this function again will overwrit\
-e prior output.
-
+5. Get a list of the file paths using the script `/cbica/projects/pncNmf/n1396_t1NMF/scripts/GetFilePaths_jacobian.sh` on CBICA.  
+   a. Make sure the bblids are in the same order as the CT NMF results.  
+6. Apply the NMF weights to the images (calculateComponentWeightedAverageNIFTI(dataList,resultsDir,numBases))  
+   a. Make sure to save any prior outputs of "cmpWeightedAverageNumBases_18.csv" with a new name, otherwise running this function again will overwrite prior output.  
+```
 cd /cbica/projects/pncNmf/n1396_t1NMF/scripts
+```  
+```
 matlab -nodesktop
+```  
+```
 addpath('/sbia/sbiasfw/external/matlab/extras/nifti/20130306/')
-calculateComponentWeightedAverageNIFTI('/cbica/projects/pncNmf/n1396_t1NMF/subjectData/n1396_JacobianPaths.csv','/cbica/projects/pncNmf/n1396_t1NMF/r\
-esults/CT/',18)
-calculateComponentWeightedAverageNIFTI('/cbica/projects/pncNmf/n1396_t1NMF/subjectData/n1396_RavensPaths.csv','/cbica/projects/pncNmf/n1396_t1NMF/res\
-ults/CT/',18)
-7. Copy the output back to chead
-
-scp -r cmpWeightedAverageNumBases_18_ravens.csv username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/subjectData/
-
-8. Use the script "MergeJacSubjData.R" or "MergeNewRavensSubjData.R" (e.g., in /data/jux/BBL/projects/pncT1AcrossDisorder/scripts/pncT1Bifactors) whi\
-ch will:
-   a. Load the subject level data and weighted output.
-   b. Shorten the first variable to be scanid only.
-   c. Rename the variables.
-   d. Make the new variables numeric.
-   e. Merge and save the data.
-
-
+```  
+```
+calculateComponentWeightedAverageNIFTI('/cbica/projects/pncNmf/n1396_t1NMF/subjectData/n1396_JacobianPaths.csv','/cbica/projects/pncNmf/n1396_t1NMF/results/CT/',18)
+```  
+```
+calculateComponentWeightedAverageNIFTI('/cbica/projects/pncNmf/n1396_t1NMF/subjectData/n1396_RavensPaths.csv','/cbica/projects/pncNmf/n1396_t1NMF/results/CT/',18)
+```  
+7. Copy the output back to chead  
+```
+scp -r cmpWeightedAverageNumBases_18_ravens.csv 
+```  
+```
+username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/subjectData/
+```  
+8. Merge the datafile with the subject-level data of interest.  
+   a. Load the output in R.  
+   b. Shorten the first variable to be scanid only.  
+   c. Rename the variables.  
+   d. Make the new variables numeric.  
+   e. Merge with the subject level data and save.  
