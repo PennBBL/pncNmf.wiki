@@ -283,7 +283,7 @@ calculateComponentWeightedAverageNIFTI('/cbica/projects/pncNmf/n1396_t1NMF/subje
 ults/CT/',18)
 7. Copy the output back to chead
 
-scp -r cmpWeightedAverageNumBases_18_ravens.csv akaczkurkin@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/subjectData/
+scp -r cmpWeightedAverageNumBases_18_ravens.csv username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/subjectData/
 
 8. Use the script "MergeJacSubjData.R" or "MergeNewRavensSubjData.R" (e.g., in /data/jux/BBL/projects/pncT1AcrossDisorder/scripts/pncT1Bifactors) whi\
 ch will:
