@@ -276,7 +276,7 @@ evaluateReproducibility('/cbica/projects/pncNmf/n1396_t1NMF/results/Ravens_train
    a. You want to see a high ARI for your chosen cluster solution.  
    NOTE: Previously, Aris was using only the average value between matched components to evaluate reproducibility. This has the disadvantage that the values usually decrease as the number of components increases. Thus, his script also now calculates the Adjusted Rand Index between clustering results obtained from the NMF components (he derives a hard clustering solution by using a winner takes all strategy). This index is adjusted for the chance grouping of elements, thus being insensitive to the number of components used.  
 
-## Apply NMF Weights To Jacobian Images  
+## Apply CT NMF Weights To Jacobian or Ravens Images  
 1. On chead, use the script `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/ResliceDownsampleSmooth_Jacobian.sh` which will:  
    a. Reslice the Jacobian images to 2mm isotropic with antsapplytransforms (this also downsamples the images to 2mm)  
    b. Smooth the images (2mm FWHM) using fslmaths  
@@ -304,10 +304,11 @@ ls -1 | wc -l
 5. Get a list of the file paths using the script `/cbica/projects/pncNmf/n1396_t1NMF/scripts/GetFilePaths_jacobian.sh` on CBICA.  
    a. Make sure the bblids are in the same order as the CT NMF results.  
 6. Apply the NMF weights to the images using the function `calculateComponentWeightedAverageNIFTI.m` This function requires:  
-   a. `dataList` = a list of paths to the Jacobian images,  
-   b. `resultsDir` = a results directory for the CT or Ravens NMF data, and  
-   c. `numBases` = the NMF component solution number of interest  
+   a. `dataList` = a list of paths to the images you want to weight (e.g., Jacobian or Ravens),  
+   b. `resultsDir` = the directory for the CT NMF results, and  
+   c. `numBases` = the CT NMF component solution number of interest (e.g., 18)  
 Call the function in this format: `calculateComponentWeightedAverageNIFTI(dataList,resultsDir,numBases)`  
+NOTE: This function uses a generic output name (`cmpWeightedAverageNumBases_18.csv`). If running more than once with different input images (Jacobian and Ravens), be sure to change the output file name before running again so the prior output does not get overwritten.  
 ```
 cd /cbica/projects/pncNmf/n1396_t1NMF/scripts
 ```  
@@ -317,13 +318,15 @@ matlab -nodesktop
 ```
 addpath('/sbia/sbiasfw/external/matlab/extras/nifti/20130306/')
 ```  
+This example will apply the CT weights to the Jacobian images:  
 ```
 calculateComponentWeightedAverageNIFTI('/cbica/projects/pncNmf/n1396_t1NMF/subjectData/n1396_JacobianPaths.csv','/cbica/projects/pncNmf/n1396_t1NMF/results/CT/',18)
 ```  
+This example will apply the CT weights to the Raven images:  
 ```
 calculateComponentWeightedAverageNIFTI('/cbica/projects/pncNmf/n1396_t1NMF/subjectData/n1396_RavensPaths.csv','/cbica/projects/pncNmf/n1396_t1NMF/results/CT/',18)
 ```  
-7. The output will be saved here: `/cbica/projects/pncNmf/n1396_t1NMF/results/CT/NumBases18/cmpWeightedAverageNumBases_18.csv` or `/cbica/projects/pncNmf/n1396_t1NMF/results/CT/NumBases18/cmpWeightedAverageNumBases_26.csv`  
+7. The output will be saved here: `/cbica/projects/pncNmf/n1396_t1NMF/results/CT/NumBases18/cmpWeightedAverageNumBases_18.csv`  
 8. Copy the output back to chead  
 ```
 scp -r cmpWeightedAverageNumBases_18_ravens.csv 
@@ -331,16 +334,15 @@ scp -r cmpWeightedAverageNumBases_18_ravens.csv
 ```
 username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/subjectData/
 ```  
-9. Merge the datafile with the subject-level data of interest.  
-   a. Load the output in R.  
-   b. Shorten the first variable to be scanid only.  
+9. Merge the datafile with the subject-level data of interest:  
+   a. Load the output `cmpWeightedAverageNumBases_18_ravens.csv` in R.  
+   b. Shorten the first variable (full path) to scanid only.  
    c. Rename the variables.  
    d. Make the new variables numeric.  
    e. Merge with the subject level data and save.  
+For example commands, see sections "Prepare Jacobian Data" and "Prepare 18 Ravens Components Data" in `/data/jux/BBL/projects/pncT1AcrossDisorder/scripts/pncT1Bifactors/DataPrep_T1Bifactors.R`  
 
-#######################################################
-#### MAKE A SINGLE FIGURE WITH ALL NMF COMPONENTS ####
-#######################################################
+## Make a Single Figure with Multiple NMF Components  
 
 1. Threshold and binarize each image using the scripts "ThresholdBinarizeCtNMF.sh" and "ThresholdBinarizeRavensNMF.sh". These scripts will:
    a. Threshold each Basis_*.nii image output from the NMF analyses at .004 (this threshold value was recommended by Aris).
