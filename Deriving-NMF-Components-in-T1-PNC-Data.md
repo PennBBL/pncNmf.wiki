@@ -233,18 +233,19 @@ scp n1396_Nmf26Bases_Ravens_bblids.csv username@chead.uphs.upenn.edu:/data/jux/B
 
 1. Split the data set into two equal halves for testing reproducibility.  
    a. Use the script `/data/jux/BBL/projects/pncNmf/scripts/SplitHalfSample.rmd` to split the file into train and test subsets that are matched on Overall Psychopathology.  
-      1. NOTE: You will need to run this script in RStudio because it is a .rmd file that will output several histograms.  
-      2. Mount the chead drive.  
-      3. Navigate to `/data/jux/BBL/projects/pncNmf/scripts` in the Mac Finder window.  
-      4. Right click (Mac: control+click) on `SplitHalfSample.rmd` and choose Open with RStudio.  
-      5. At the top of the script screen, choose Knit -> Knit to Word.  
-      6. This will run the script and create a word doc with the code and histograms that can be saved for future reference.  
-      7. This script will also create four .csv files:  
+      NOTE: You will need to run this script in RStudio because it is a .rmd file that will output several histograms.  
+      1. Mount the chead drive on your local computer.  
+      2. Navigate to `/data/jux/BBL/projects/pncNmf/scripts` in the Mac Finder window.  
+      3. Right click (Mac: control+click) on `SplitHalfSample.rmd` and choose Open with RStudio.  
+      4. At the top of the script screen, choose Knit -> Knit to Word.  
+      5. This will run the script and create a word doc with the code and histograms that can be saved for future reference.  
+      6. This script will also create four .csv files:  
          a. 2 lists of bblids for the train and test samples (for input into NMF)  
          b. 2 files with bblids plus demographics for the train and test samples (for checking whether the groups differ in terms of age, sex, etc.)  
-         NOTE: This split half command will create slightly different results every time, so save your results.  
+         NOTE: This split half command will create slightly different train and test samples every time, so save your results.  
 2. Run NMF as usual on the train and test sets separately for the ideal component number only (e.g., 18 for CT or 26 for Ravens).  
-3. Calculate the reproducibility between the train and test sets:  
+3. Calculate the reproducibility between the train and test sets.  
+   a. First, check that the figure paths and names are specified correctly in `evaluateReproducibility.m` To run:  
 ```
 ssh username@cbica-cluster.uphs.upenn.edu
 ```  
@@ -268,9 +269,9 @@ OR
 evaluateReproducibility('/cbica/projects/pncNmf/n1396_t1NMF/results/Ravens_train','/cbica/projects/pncNmf/n1396_t1NMF/results/Ravens_test')
 ```  
 4. This will produce three split-sample reproducibility figures here: `/cbica/projects/pncNmf/n1396_t1NMF/figures`  
-   a. Adjusted Rand Index
-   b. Mean Inner Product
-   c. Median Inner Product
+   a. Adjusted Rand Index (`AdjustedRandIndex_CT.png` or `AdjustedRandIndex_Ravens.png`)  
+   b. Mean Inner Product (`MeanInnerProduct_CT.png` or `MeanInnerProduct_Ravens.png`)  
+   c. Median Inner Product (`MedianInnerProduct_CT.png` or `MedianInnerProduct_Ravens.png`)  
 5. The main figure to look at is the Adjusted Rand Index (ARI).  
    a. You want to see a high ARI for your chosen cluster solution.  
    NOTE: Previously, Aris was using only the average value between matched components to evaluate reproducibility. This has the disadvantage that the values usually decrease as the number of components increases. Thus, his script also now calculates the Adjusted Rand Index between clustering results obtained from the NMF components (he derives a hard clustering solution by using a winner takes all strategy). This index is adjusted for the chance grouping of elements, thus being insensitive to the number of components used.  
