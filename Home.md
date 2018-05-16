@@ -116,11 +116,17 @@ scp -r username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/masks/ctMask/
 scp -r username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/masks/ravensMask/n1396_ravensMask_thr01_2mm.nii.gz /cbica/projects/pncNmf/n1396_t1NMF/masks
 ```  
 10. Run NMF  
-    a. First, check that the output directory for the error files is correctly specified in `/cbica/projects/pncNmf/n1396_t1NMF/scripts/submit_script_extractBasesMT.sh`  
-    b. Also make sure your email address is correctly specified in `submit_script_extractBasesMT.sh`  
-    c. Then, run the script `/cbica/projects/pncNmf/n1396_t1NMF/scripts/Run_NMF_CT.sh` or `/cbica/projects/pncNmf/n1396_t1NMF/scripts/Run_NMF_Ravens.sh`  
-      This will call `submit_script_extractBasesMT.sh` to run NMF for multiple component solutions (2-30, evens).  
-    d. The system will email you when each job is started and finished.  
+    a. First, check that the output directory for the error log files (lines 26 and 28) is correctly specified in `/cbica/projects/pncNmf/n1396_t1NMF/scripts/submit_script_extractBasesMT.sh`  
+    b. Second, make sure your email address is correctly specified in `submit_script_extractBasesMT.sh`. On line 31, add the email address where you want to receive alerts about the script starting and finishing.  
+    c.  The scripts `/cbica/projects/pncNmf/n1396_t1NMF/scripts/Run_NMF_CT.sh` or `/cbica/projects/pncNmf/n1396_t1NMF/scripts/Run_NMF_Ravens.sh` will run NMF. This will call `submit_script_extractBasesMT.sh` to run NMF for multiple component solutions (2-30, evens). To run the script type:
+```
+./Run_NMF_CT.sh
+```  
+OR
+```
+./Run_NMF_Ravens.sh
+```  
+    d. The system will email you when each job is started and finished. You can also use `qstat` to see the status of your jobs (`qw`=queued and waiting, `r`=running).  
     e. The amount of time this will take depends on how busy the cluster is, how quickly each job can be started, how many subjects you have, and how many components NMF is producing. The simplest case (2 components) may take less than one hour, while more computationally demanding cases (30 components) can take more than 12 hours to run.  
 
 ## Calculate the Reconstruction Error
