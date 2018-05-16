@@ -3,7 +3,7 @@ Author: Antonia Kaczkurkin    |    Date: 05/16/2018     |     Replicator: Anup S
 ## Goal
 To implement non-negative matrix factorization (NMF), an advanced multivariate analysis technique for identifying brain regions that co-vary across individuals in a consistent way (Sotiras et al. 2015, 2017).
 
-## Published examples
+## Published Examples
 Nassar,† R., Kaczkurkin,† A. N., Xia, C., Sotiras, A., Pehlivanova, M., Moore, T. M., Garcia de La Garza, A., Roalf, D. R., Rosen, A., Lorch, S., Ruparel, K., Shinohara, R. T., Davatzikos, C., Gur, R. C., Gur, R. E., & Satterthwaite, T. D. (in press). Gestational age is dimensionally associated with structural brain network abnormalities across development. Cerebral Cortex.  
 †Denotes shared first authorship and equal contribution
 
@@ -12,16 +12,17 @@ Pehlivanova, M., Wolf, D. H., Sotiras, A., Kaczkurkin, A. N., Moore, T. M., Ciri
 
 ## Data Freeze  
 
-1. The final NMF components are in the data freeze folder:  
-  a. The 18 CT NMF components are here:  
+The final NMF components are in the data freeze folder.  
+  
+1. The 18 CT NMF components are here:  
 ```
 /data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/t1struct/n1396_Nmf18Bases_CT_bblids.csv
 ```  
-  b. The 26 Ravens NMF components are here:  
+2. The 26 Ravens NMF components are here:  
 ```
 /data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/t1struct/n1396_Nmf26Bases_Ravens_bblids.csv
 ```  
-  c. Merge the NMF components with your subject-level data of interest for your individual project.  
+3. Merge the NMF components with your subject-level data of interest for your individual project.  
 
 Below are the steps for how the final NMF components in the data freeze were derived.  
 
