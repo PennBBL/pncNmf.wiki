@@ -30,8 +30,8 @@ Pehlivanova, M., Wolf, D. H., Sotiras, A., Kaczkurkin, A. N., Moore, T. M., Ciri
   NOTE: For the Ravens mask, we decided not to include cerebellum. Also, there may be problems applying NMF to GMD due to the very restrictive mask required to remove white matter, so we do not include GMD in these instructions.
 
 2. The CT script will:  
-  a. Input the images that passed QA  
-  b. Based on Phil Cook's note that values less than .1 (especially 0s) can be problematic for CT data in particular, create a coverage mask for each subject that removes <.1 values.  
+  a. Input the images that passed QA.  
+  b. Based on Phil Cook's note that values less than .1 (especially 0s) can be problematic for CT data in particular, this script will create a coverage mask for each subject that removes <.1 values.  
   c. Average all individual subject masks together.  
   d. Binarize and threshold the averaged mask.  
      NOTE: After systematic testing of different thresholds, we decided to use a threshold of .9 for the CT mask.  
