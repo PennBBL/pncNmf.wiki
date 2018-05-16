@@ -396,14 +396,14 @@ fslmerge -t /data/jux/BBL/projects/pncNmf/results/Ravens/n1394_26RavensNmfCompon
 fslmerge -t /data/jux/BBL/projects/pncNmf/results/CT/n1394_18CtNmfComponentsMerged.nii.gz $(ls -1v /data/jux/BBL/projects/pncNmf/results/CT/MaskedByNeighborThresh400_WarpedToMNI/Basis_*_thr004_maskedByNeighborThr400_2mmMNI.nii.gz)
 ```  
 6. Confirm that components are in the 4D image (Note: If you overlay on a template brain, then you will only see the first component)  
+   a. Click on the "Movie Mode" button to cycle through all components  
+      NOTE: Each volume = 1 component (they are listed as 0-25, not 1-26 in fslview but this does not affect the `CompositeNmfBrainImage.R` script).  
 ```
 fslview /data/jux/BBL/projects/pncNmf/results/CT/n1394_18CtNmfComponentsMerged.nii.gz
 ```  
 ```
 fslview /data/jux/BBL/projects/pncNmf/results/Ravens/n1394_26RavensNmfComponentsMerged.nii.gz
 ```  
-   a. Click on the "Movie Mode" button to cycle through all components  
-      NOTE: Each volume = 1 component (they are listed as 0-25, not 1-26 in fslview but this does not affect the `CompositeNmfBrainImage.R` script).  
 7. Warp and binarize the mask using the script `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/WarpBinMask.sh`  
 8. Use the script `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/CompositeNmfBrainImage.R` to assign a p-value or t-value to each component for loading into caret.  
    NOTE: You will need to run a lm or gam model to see which NMF components you want to plot.  
