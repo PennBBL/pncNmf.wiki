@@ -214,7 +214,10 @@ scp n1396_Nmf18Bases_CT_bblids.csv username@chead.uphs.upenn.edu:/data/jux/BBL/p
 ```
 scp n1396_Nmf26Bases_Ravens_bblids.csv username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/subjectData
 ```  
-4. The final NMF components are in the data freeze folder:  
+
+## Data Freeze  
+
+1. The final NMF components are in the data freeze folder:  
   a. The 18 CT NMF components are here:  
 ```
 /data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/t1struct/n1396_Nmf18Bases_CT_bblids.csv
