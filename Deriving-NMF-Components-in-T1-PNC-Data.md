@@ -409,19 +409,32 @@ fslview /data/jux/BBL/projects/pncNmf/results/Ravens/n1394_26RavensNmfComponents
    NOTE: You will need to run a lm or gam model to see which NMF components you want to plot.  
 9. Look at the output  
 ```
-cd /data/joy/BBL/projects/pncPreterm/tablesFigures
+cd /data/jux/BBL/projects/pncNmf/tablesFigures/CT
 ```  
-All 26 components:  
+OR  
 ```
-fslview /share/apps/fsl/5.0.8/data/standard/MNI152_T1_2mm_brain.nii.gz NMF_preterm_all26Components.nii.gz -l Random-Rainbow &
+cd /data/jux/BBL/projects/pncNmf/tablesFigures/Ravens
+```  
+All components:  
+```
+fslview /share/apps/fsl/5.0.8/data/standard/MNI152_T1_2mm_brain.nii.gz CtNmf18Components.nii.gz -l Random-Rainbow &
+```  
+```
+fslview /share/apps/fsl/5.0.8/data/standard/MNI152_T1_2mm_brain.nii.gz RavensNmf26Components.nii.gz -l Random-Rainbow &
 ```  
 Only the components that survive FDR correction:  
 ```
-fslview /share/apps/fsl/5.0.8/data/standard/MNI152_T1_2mm_brain.nii.gz NMF_preterm_gaFdrComponents.nii.gz -b 2,4.5 -l Red-Yellow &
+fslview /share/apps/fsl/5.0.8/data/standard/MNI152_T1_2mm_brain.nii.gz CtNmfSignificantComponents.nii.gz -b 2,4.5 -l Red-Yellow &
+```  
+```
+fslview /share/apps/fsl/5.0.8/data/standard/MNI152_T1_2mm_brain.nii.gz RavensNmfSignificantComponents.nii.gz -b 2,4.5 -l Red-Yellow &
 ```  
 10. Use sftp to download the composite image to the local computer (the files will be in `Machintosh HD/Users/antoniak` or look for it in "All My Files").  
 ```
 get /data/jux/BBL/projects/pncNmf/tablesFigures/CtNmfSignificantComponents.nii.gz
+```  
+```
+get /data/jux/BBL/projects/pncNmf/tablesFigures/RavensNmfSignificantComponents.nii.gz
 ```  
 11. Load the file `NMF_preterm_gaFdrComponents.nii.gz` in Caret as described in this tutorial: https://github.com/PennBBL/tutorials/wiki/Caret-Images Use the same settings in Caret, except:  
     a. Make Pos Min/Max = 2 and 4.0 (or whatever your t-value ranges is)  
