@@ -4,10 +4,10 @@ Author: Antonia Kaczkurkin    |    Date: 05/16/2018     |     Replicator: Anup S
 To implement non-negative matrix factorization (NMF), an advanced multivariate analysis technique for identifying brain regions that co-vary across individuals in a consistent way (Sotiras et al. 2015, 2017).
 
 ## Published Examples
-Nassar,† R., Kaczkurkin,† A. N., Xia, C., Sotiras, A., Pehlivanova, M., Moore, T. M., Garcia de La Garza, A., Roalf, D. R., Rosen, A., Lorch, S., Ruparel, K., Shinohara, R. T., Davatzikos, C., Gur, R. C., Gur, R. E., & Satterthwaite, T. D. (in press). Gestational age is dimensionally associated with structural brain network abnormalities across development. Cerebral Cortex.  
+Nassar,† R., Kaczkurkin,† A. N., Xia, C., Sotiras, A., Pehlivanova, M., Moore, T. M., Garcia de La Garza, A., Roalf, D. R., Rosen, A., Lorch, S., Ruparel, K., Shinohara, R. T., Davatzikos, C., Gur, R. C., Gur, R. E., & Satterthwaite, T. D. (2018). Gestational age is dimensionally associated with structural brain network abnormalities across development. Cerebral Cortex.  
 †Denotes shared first authorship and equal contribution
 
-Pehlivanova, M., Wolf, D. H., Sotiras, A., Kaczkurkin, A. N., Moore, T. M., Ciric, R., Cook, P. A., Garcia de La Garza, A., Rosen, A., Ruparel, K., Sharma, A., Shinohara, R. T., Roalf, D. R., Gur, R. C., Davatzikos, C., Gur, R. E., Kable,^ J. W., & Satterthwaite,^ T. D. (in press). Diminished cortical thickness is associated with impulsive choice in adolescence. Journal of Neuroscience.  
+Pehlivanova, M., Wolf, D. H., Sotiras, A., Kaczkurkin, A. N., Moore, T. M., Ciric, R., Cook, P. A., Garcia de La Garza, A., Rosen, A., Ruparel, K., Sharma, A., Shinohara, R. T., Roalf, D. R., Gur, R. C., Davatzikos, C., Gur, R. E., Kable,^ J. W., & Satterthwaite,^ T. D. (2018). Diminished cortical thickness is associated with impulsive choice in adolescence. Journal of Neuroscience.  
 ^ Denotes shared last authorship
 
 ## Data Freeze  
@@ -330,8 +330,6 @@ calculateComponentWeightedAverageNIFTI('/cbica/projects/pncNmf/n1396_t1NMF/subje
 8. Copy the output back to chead  
 ```
 scp -r cmpWeightedAverageNumBases_18_ravens.csv 
-```  
-```
 username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/subjectData/
 ```  
 9. Merge the datafile with the subject-level data of interest:  
@@ -344,24 +342,47 @@ For example commands, see sections "Prepare Jacobian Data" and "Prepare 18 Raven
 
 ## Make a Single Figure with Multiple NMF Components  
 
-1. Threshold and binarize each image using the scripts "ThresholdBinarizeCtNMF.sh" and "ThresholdBinarizeRavensNMF.sh". These scripts will:
-   a. Threshold each Basis_*.nii image output from the NMF analyses at .004 (this threshold value was recommended by Aris).
-   b. Binarize these thresholded images and save separately.
-   c. This has to be done separately because we need both thresholded only images and thresholded/binarized images.
-
-2. Remove small clusters
-   a. Use Adon's matlab code to remove small clusters.
-      1. Copy the function "returnNumberOfNeighboorhoods" from scripts/ to your results folder /Threshold004Bin
-      2. The input needs to be the thresholded (.004) and binarized images.
-      3. You have to try several different thresholds to make sure it is not cutting out the main clusters (200, 300, anf 400 are reasonable to try).
-         a. I ultimately went with 400, consistent with Marieta's CT study.
-      4. This produces a binary mask with the remaining clusters
-
-      matlab -nodisplay -nojvm -r "returnNumberOfNeighboorhoods('./Basis_1_thr004Bin.nii.gz', 400); exit;"
-
-      5. mkdir NeighborThresh400 and move the images into this folder
-3. Mask the thresholded (.004) images by the masks you just created using the scripts "MaskByNeighborThr400_ct.sh" and "MaskByNeighborThr400_ravens.sh".
-4. Warp the masked image into 2mm MNI space for loading in caret using the scripts "WarpThr400ToMNI_ct.sh" and "WarpThr400ToMNI_ravens.sh".
+1. Threshold and binarize each image using the scripts `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/ThresholdBinarizeCtNMF.sh` and `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/ThresholdBinarizeRavensNMF.sh` These scripts will:  
+   a. Threshold each `Basis_*.nii` image output from the NMF analyses at .004 (this threshold value was recommended by Aris).  
+   b. Binarize these thresholded images and save separately.  
+   c. Thresholding and binarizing have to be done separately because we need both thresholded only images and thresholded/binarized images.  
+```
+mkdir /data/jux/BBL/projects/pncNmf/results/CT/Threshold004
+```  
+```
+mkdir /data/jux/BBL/projects/pncNmf/results/CT/Threshold004Bin
+```  
+```
+./ThresholdBinarizeCtNMF.sh  
+```  
+OR  
+```
+./ThresholdBinarizeRavensNMF.sh
+```  
+2. Use the matlab function: `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/returnNumberOfNeighboorhoods.m` to remove small clusters.  
+   a. The input needs to be the thresholded (.004) and binarized images from `/Threshold004Bin`.  
+   b. You may have to try several different thresholds to make sure it is not cutting out the main clusters (200, 300, and 400 are reasonable to try).  
+     NOTE: 400 was used for Pehlivanova et al., 2018 and Nassar et al., 2018.  
+   c. This produces a binary mask with the remaining clusters.  
+   d. First, copy the function `returnNumberOfNeighboorhoods.m` from `scripts/` to your results folder `/Threshold004Bin`  
+```
+cp /data/jux/BBL/projects/pncNmf/scripts/pncNmf/returnNumberOfNeighboorhoods.m /data/jux/BBL/projects/pncNmf/results/CT/Threshold004Bin
+```  
+To run:  
+```
+cd /data/jux/BBL/projects/pncNmf/results/CT/Threshold004Bin
+```  
+```
+matlab -nodisplay -nojvm -r "returnNumberOfNeighboorhoods('Basis_*_thr004Bin.nii.gz', 400); exit;"
+```  
+Repeat for all 18 components (Basis_1, Basis_2, etc.). Then make a new directory and move the images  
+````mkdir /data/jux/BBL/projects/pncNmf/results/CT/NeighborThresh400
+```  
+```
+mv 
+```  
+3. Mask the thresholded (.004) images by the masks you just created using the scripts `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/MaskByNeighborThr400_ct.sh` and `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/MaskByNeighborThr400_ravens.sh`  
+4. Warp the masked image into 2mm MNI space for loading in caret using the scripts /data/jux/BBL/projects/pncNmf/scripts/pncNmf/WarpThr400ToMNI_ct.sh and /data/jux/BBL/projects/pncNmf/scripts/pncNmf/WarpThr400ToMNI_ravens.sh
 5. Merge all NMF component images into a single 4D image
    a. NOTE: If you do not have the -1v flag for ls, the images will be merged in the order they are found in the results folder (10, 11, 12, ..., 19, 1, 20, 21, etc.) which is\
  out of order.
@@ -372,11 +393,11 @@ fslmerge -t /data/jux/BBL/projects/pncNmf/results/CT/n1394_18CtNmfComponentsMerg
 NI/Basis_*_thr004_maskedByNeighborThr400_2mmMNI.nii.gz)
 
 6. Confirm that components are in the 4D image (Note: If you overlay on a template brain, then you will only see the first component)
-   a. fslview n1394_26RavensNmfComponentsMerged.nii.gz
+   a. fslview /data/jux/BBL/projects/pncNmf/scripts/pncNmf/?n1394_26RavensNmfComponentsMerged.nii.gz
    b. Click on the "Movie Mode" button to cycle through all components
       1. NOTE: Each volume = 1 component (they are listed as 0-25, not 1-26 in fslview but this does not affect the CompositeNmfBrainImage.R script).
-7. Warp and binarize the mask using the script "WarpBinMask.sh".
-8. Use the script "CompositeNmfBrainImage.R" to assigning a p-value or t-value to each component for loading into caret.
+7. Warp and binarize the mask using the script /data/jux/BBL/projects/pncNmf/scripts/pncNmf/WarpBinMask.sh
+8. Use the script /data/jux/BBL/projects/pncNmf/scripts/pncNmf/CompositeNmfBrainImage.R to assigning a p-value or t-value to each component for loading into caret.
    a. NOTE: You will need to run the script "GamAnalyses.R" to see which NMF components you want to plot.
 9. Look at the output
      cd /data/joy/BBL/projects/pncPreterm/tablesFigures
@@ -385,8 +406,8 @@ NI/Basis_*_thr004_maskedByNeighborThr400_2mmMNI.nii.gz)
      #Only the components that survive FDR correction
      fslview /share/apps/fsl/5.0.8/data/standard/MNI152_T1_2mm_brain.nii.gz NMF_preterm_gaFdrComponents.nii.gz -b 2,4.5 -l Red-Yellow &
 10. Use sftp to download the composite image to the local computer (the files will be in Machintosh HD/Users/antoniak or look for it in "All My Files").
-     get /data/joy/BBL/projects/pncPreterm/tablesFigures/NMF_preterm_gaFdrComponents.nii.gz
-11. Load the file "NMF_preterm_gaFdrComponents.nii.gz" in caret as above, except:
+     get /data/jux/BBL/projects/pncNmf/scripts/pncNmf/tablesFigures/??NMF_preterm_gaFdrComponents.nii.gz
+11. Load the file NMF_preterm_gaFdrComponents.nii.gz in caret as described in , except:
     a. Make Pos Min/Max = 2 and 4.0
     b. Display mode = Positive
     c. Check the box "Display color bar"
