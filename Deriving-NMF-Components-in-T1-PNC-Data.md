@@ -232,21 +232,21 @@ scp n1396_Nmf26Bases_Ravens_bblids.csv username@chead.uphs.upenn.edu:/data/jux/B
 ## Split Half Reproducibility  
 
 1. Split the data set into two equal halves for testing reproducibility.  
-   a. Use the script /data/jux/BBL/projects/pncNmf/scripts/SplitHalfSample.rmd to split the file into train and test subsets that are matched on Overall Psychopathology.  
+   a. Use the script `/data/jux/BBL/projects/pncNmf/scripts/SplitHalfSample.rmd` to split the file into train and test subsets that are matched on Overall Psychopathology.  
       1. NOTE: You will need to run this script in RStudio because it is a .rmd file that will output several histograms.  
       2. Mount the chead drive.  
-      3. Navigate to /data/jux/BBL/projects/pncNmf/scripts in the Mac Finder window.  
-      4. Right click (Mac: control+click) on SplitHalfSample.rmd and choose Open with RStudio.  
+      3. Navigate to `/data/jux/BBL/projects/pncNmf/scripts` in the Mac Finder window.  
+      4. Right click (Mac: control+click) on `SplitHalfSample.rmd` and choose Open with RStudio.  
       5. At the top of the script screen, choose Knit -> Knit to Word.  
       6. This will run the script and create a word doc with the code and histograms that can be saved for future reference.  
       7. This script will also create four .csv files:  
-         a. bblids only for train and test (for NMF analyses)  
-         b. bblids plus demographics for train and test (for checking whether the groups differ in terms of age, sex, etc.)  
+         a. 2 lists of bblids for the train and test samples (for input into NMF)  
+         b. 2 files with bblids plus demographics for the train and test samples (for checking whether the groups differ in terms of age, sex, etc.)  
          NOTE: This split half command will create slightly different results every time, so save your results.  
 2. Run NMF as usual on the train and test sets separately for the ideal component number only (e.g., 18 for CT or 26 for Ravens).  
-3. Calculate the reproducibility between the train and test sets  
+3. Calculate the reproducibility between the train and test sets:  
 ```
-ssh kaczkura@cbica-cluster.uphs.upenn.edu
+ssh username@cbica-cluster.uphs.upenn.edu
 ```  
 ```
 sudo -u pncnmf sudosh
@@ -263,13 +263,17 @@ addpath('/sbia/sbiasfw/external/matlab/extras/nifti/20130306/')
 ```
 evaluateReproducibility('/cbica/projects/pncNmf/n1396_t1NMF/results/CT_train','/cbica/projects/pncNmf/n1396_t1NMF/results/CT_test')
 ```  
+OR
+```
+evaluateReproducibility('/cbica/projects/pncNmf/n1396_t1NMF/results/Ravens_train','/cbica/projects/pncNmf/n1396_t1NMF/results/Ravens_test')
+```  
 4. This will produce three split-sample reproducibility figures here: `/cbica/projects/pncNmf/n1396_t1NMF/figures`  
    a. Adjusted Rand Index
    b. Mean Inner Product
    c. Median Inner Product
 5. The main figure to look at is the Adjusted Rand Index (ARI).  
+   a. You want to see a high ARI for your chosen cluster solution.  
    NOTE: Previously, Aris was using only the average value between matched components to evaluate reproducibility. This has the disadvantage that the values usually decrease as the number of components increases. Thus, his script also now calculates the Adjusted Rand Index between clustering results obtained from the NMF components (he derives a hard clustering solution by using a winner takes all strategy). This index is adjusted for the chance grouping of elements, thus being insensitive to the number of components used.  
-6. You want to see a high ARI for your chosen cluster solution.  
 
 ## Apply NMF Weights To Jacobian Images  
 1. On chead, use the script `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/ResliceDownsampleSmooth_Jacobian.sh` which will:  
@@ -328,3 +332,56 @@ username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/subjectData/
    c. Rename the variables.  
    d. Make the new variables numeric.  
    e. Merge with the subject level data and save.  
+
+#######################################################
+#### MAKE A SINGLE FIGURE WITH ALL NMF COMPONENTS ####
+#######################################################
+
+1. Threshold and binarize each image using the scripts "ThresholdBinarizeCtNMF.sh" and "ThresholdBinarizeRavensNMF.sh". These scripts will:
+   a. Threshold each Basis_*.nii image output from the NMF analyses at .004 (this threshold value was recommended by Aris).
+   b. Binarize these thresholded images and save separately.
+   c. This has to be done separately because we need both thresholded only images and thresholded/binarized images.
+
+2. Remove small clusters
+   a. Use Adon's matlab code to remove small clusters.
+      1. Copy the function "returnNumberOfNeighboorhoods" from scripts/ to your results folder /Threshold004Bin
+      2. The input needs to be the thresholded (.004) and binarized images.
+      3. You have to try several different thresholds to make sure it is not cutting out the main clusters (200, 300, anf 400 are reasonable to try).
+         a. I ultimately went with 400, consistent with Marieta's CT study.
+      4. This produces a binary mask with the remaining clusters
+
+      matlab -nodisplay -nojvm -r "returnNumberOfNeighboorhoods('./Basis_1_thr004Bin.nii.gz', 400); exit;"
+
+      5. mkdir NeighborThresh400 and move the images into this folder
+3. Mask the thresholded (.004) images by the masks you just created using the scripts "MaskByNeighborThr400_ct.sh" and "MaskByNeighborThr400_ravens.sh".
+4. Warp the masked image into 2mm MNI space for loading in caret using the scripts "WarpThr400ToMNI_ct.sh" and "WarpThr400ToMNI_ravens.sh".
+5. Merge all NMF component images into a single 4D image
+   a. NOTE: If you do not have the -1v flag for ls, the images will be merged in the order they are found in the results folder (10, 11, 12, ..., 19, 1, 20, 21, etc.) which is\
+ out of order.
+fslmerge -t /data/jux/BBL/projects/pncNmf/results/Ravens/n1394_26RavensNmfComponentsMerged.nii.gz $(ls -1v /data/jux/BBL/projects/pncNmf/results/Ravens/MaskedByNeighborThresh4\
+00_WarpedToMNI/Basis_*_thr004_maskedByNeighborThr400_2mmMNI.nii.gz)
+
+fslmerge -t /data/jux/BBL/projects/pncNmf/results/CT/n1394_18CtNmfComponentsMerged.nii.gz $(ls -1v /data/jux/BBL/projects/pncNmf/results/CT/MaskedByNeighborThresh400_WarpedToM\
+NI/Basis_*_thr004_maskedByNeighborThr400_2mmMNI.nii.gz)
+
+6. Confirm that components are in the 4D image (Note: If you overlay on a template brain, then you will only see the first component)
+   a. fslview n1394_26RavensNmfComponentsMerged.nii.gz
+   b. Click on the "Movie Mode" button to cycle through all components
+      1. NOTE: Each volume = 1 component (they are listed as 0-25, not 1-26 in fslview but this does not affect the CompositeNmfBrainImage.R script).
+7. Warp and binarize the mask using the script "WarpBinMask.sh".
+8. Use the script "CompositeNmfBrainImage.R" to assigning a p-value or t-value to each component for loading into caret.
+   a. NOTE: You will need to run the script "GamAnalyses.R" to see which NMF components you want to plot.
+9. Look at the output
+     cd /data/joy/BBL/projects/pncPreterm/tablesFigures
+     #All 26 components
+     fslview /share/apps/fsl/5.0.8/data/standard/MNI152_T1_2mm_brain.nii.gz NMF_preterm_all26Components.nii.gz -l Random-Rainbow &
+     #Only the components that survive FDR correction
+     fslview /share/apps/fsl/5.0.8/data/standard/MNI152_T1_2mm_brain.nii.gz NMF_preterm_gaFdrComponents.nii.gz -b 2,4.5 -l Red-Yellow &
+10. Use sftp to download the composite image to the local computer (the files will be in Machintosh HD/Users/antoniak or look for it in "All My Files").
+     get /data/joy/BBL/projects/pncPreterm/tablesFigures/NMF_preterm_gaFdrComponents.nii.gz
+11. Load the file "NMF_preterm_gaFdrComponents.nii.gz" in caret as above, except:
+    a. Make Pos Min/Max = 2 and 4.0
+    b. Display mode = Positive
+    c. Check the box "Display color bar"
+    d. Make palette = "clear-brain"
+    e. Include color bar in screen shot
