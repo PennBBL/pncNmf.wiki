@@ -406,7 +406,7 @@ fslview /data/jux/BBL/projects/pncNmf/results/Ravens/n1394_26RavensNmfComponents
       NOTE: Each volume = 1 component (they are listed as 0-25, not 1-26 in fslview but this does not affect the `CompositeNmfBrainImage.R` script).  
 7. Warp and binarize the mask using the script `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/WarpBinMask.sh`  
 8. Use the script `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/CompositeNmfBrainImage.R` to assign a p-value or t-value to each component for loading into caret.  
-   a. NOTE: You will need to run a lm or gam model to see which NMF components you want to plot.  
+   NOTE: You will need to run a lm or gam model to see which NMF components you want to plot.  
 9. Look at the output  
 ```
 cd /data/joy/BBL/projects/pncPreterm/tablesFigures
@@ -419,9 +419,9 @@ Only the components that survive FDR correction:
 ```
 fslview /share/apps/fsl/5.0.8/data/standard/MNI152_T1_2mm_brain.nii.gz NMF_preterm_gaFdrComponents.nii.gz -b 2,4.5 -l Red-Yellow &
 ```  
-10. Use sftp to download the composite image to the local computer (the files will be in Machintosh HD/Users/antoniak or look for it in "All My Files").  
+10. Use sftp to download the composite image to the local computer (the files will be in `Machintosh HD/Users/antoniak` or look for it in "All My Files").  
 ```
-get /data/jux/BBL/projects/pncNmf/scripts/pncNmf/tablesFigures/??NMF_preterm_gaFdrComponents.nii.gz
+get /data/jux/BBL/projects/pncNmf/tablesFigures/CtNmfSignificantComponents.nii.gz
 ```  
 11. Load the file `NMF_preterm_gaFdrComponents.nii.gz` in Caret as described in this tutorial: https://github.com/PennBBL/tutorials/wiki/Caret-Images Use the same settings in Caret, except:  
     a. Make Pos Min/Max = 2 and 4.0 (or whatever your t-value ranges is)  
