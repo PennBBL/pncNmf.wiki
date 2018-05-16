@@ -12,6 +12,21 @@ Nassar,† R., Kaczkurkin,† A. N., Xia, C., Sotiras, A., Pehlivanova, M., Moor
 Pehlivanova, M., Wolf, D. H., Sotiras, A., Kaczkurkin, A. N., Moore, T. M., Ciric, R., Cook, P. A., Garcia de La Garza, A., Rosen, A., Ruparel, K., Sharma, A., Shinohara, R. T., Roalf, D. R., Gur, R. C., Davatzikos, C., Gur, R. E., Kable,^ J. W., & Satterthwaite,^ T. D. (in press). Diminished cortical thickness is associated with impulsive choice in adolescence. Journal of Neuroscience.  
 ^ Denotes shared last authorship
 
+## Data Freeze  
+
+1. The final NMF components are in the data freeze folder:  
+  a. The 18 CT NMF components are here:  
+```
+/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/t1struct/n1396_Nmf18Bases_CT_bblids.csv
+```  
+  b. The 26 Ravens NMF components are here:  
+```
+/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/t1struct/n1396_Nmf26Bases_Ravens_bblids.csv
+```  
+  c. Merge the NMF components with your subject-level data of interest for your individual project.  
+
+Below are the steps for how the final NMF components in the data freeze were derived.  
+
 ## Prep Data
 
 1. Use the script `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/DataPrep.R` to preprocess the data. This script will:  
@@ -214,19 +229,6 @@ scp n1396_Nmf18Bases_CT_bblids.csv username@chead.uphs.upenn.edu:/data/jux/BBL/p
 ```
 scp n1396_Nmf26Bases_Ravens_bblids.csv username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/subjectData
 ```  
-
-## Data Freeze  
-
-1. The final NMF components are in the data freeze folder:  
-  a. The 18 CT NMF components are here:  
-```
-/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/t1struct/n1396_Nmf18Bases_CT_bblids.csv
-```  
-  b. The 26 Ravens NMF components are here:  
-```
-/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/t1struct/n1396_Nmf26Bases_Ravens_bblids.csv
-```  
-  c. Merge the NMF components with your subject-level data of interest for your individual project.  
 
 ## Split Half Reproducibility  
 
