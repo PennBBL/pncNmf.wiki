@@ -106,7 +106,7 @@ chmod -R g+rwX Ravens_smoothed8mm/
 scp -r username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/subjectData/n1396_T1_bblids_scanids.csv /cbica/projects/pncNmf/n1396_t1NMF/subjectData
 ```  
 
-8. Create a text file with the image paths on CBICA using the script `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/GetFilePaths.sh`  
+8. Create a text file with the image paths on CBICA using the script `/cbica/projects/pncNmf/n1396_t1NMF/scripts/GetFilePaths.sh`  
 
 9. Copy the mask from chead to cbica  
 ```
