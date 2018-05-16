@@ -279,7 +279,7 @@ evaluateReproducibility('/cbica/projects/pncNmf/n1396_t1NMF/results/Ravens_train
 ## Apply NMF Weights To Jacobian Images  
 1. On chead, use the script `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/ResliceDownsampleSmooth_Jacobian.sh` which will:  
    a. Reslice the Jacobian images to 2mm isotropic with antsapplytransforms (this also downsamples the images to 2mm)  
-   b. And smooth the images (2mm FWHM) using fslmaths  
+   b. Smooth the images (2mm FWHM) using fslmaths  
 2. Zip the files  
 ```
 cd /data/jux/BBL/projects/pncNmf/images/Jacobian/Jacobian_ReslicedDownsampledSmoothed2mm
@@ -303,8 +303,11 @@ ls -1 | wc -l
 ```  
 5. Get a list of the file paths using the script `/cbica/projects/pncNmf/n1396_t1NMF/scripts/GetFilePaths_jacobian.sh` on CBICA.  
    a. Make sure the bblids are in the same order as the CT NMF results.  
-6. Apply the NMF weights to the images (calculateComponentWeightedAverageNIFTI(dataList,resultsDir,numBases))  
-   a. Make sure to save any prior outputs of "cmpWeightedAverageNumBases_18.csv" with a new name, otherwise running this function again will overwrite prior output.  
+6. Apply the NMF weights to the images using the function `calculateComponentWeightedAverageNIFTI.m` This function requires:  
+   a. `dataList` = a list of paths to the Jacobian images,  
+   b. `resultsDir` = a results directory for the CT or Ravens NMF data, and  
+   c. `numBases` = the NMF component solution number of interest  
+Call the function in this format: `calculateComponentWeightedAverageNIFTI(dataList,resultsDir,numBases)`  
 ```
 cd /cbica/projects/pncNmf/n1396_t1NMF/scripts
 ```  
@@ -320,14 +323,15 @@ calculateComponentWeightedAverageNIFTI('/cbica/projects/pncNmf/n1396_t1NMF/subje
 ```
 calculateComponentWeightedAverageNIFTI('/cbica/projects/pncNmf/n1396_t1NMF/subjectData/n1396_RavensPaths.csv','/cbica/projects/pncNmf/n1396_t1NMF/results/CT/',18)
 ```  
-7. Copy the output back to chead  
+7. The output will be saved here: `/cbica/projects/pncNmf/n1396_t1NMF/results/CT/NumBases18/cmpWeightedAverageNumBases_18.csv` or `/cbica/projects/pncNmf/n1396_t1NMF/results/CT/NumBases18/cmpWeightedAverageNumBases_26.csv`  
+8. Copy the output back to chead  
 ```
 scp -r cmpWeightedAverageNumBases_18_ravens.csv 
 ```  
 ```
 username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/subjectData/
 ```  
-8. Merge the datafile with the subject-level data of interest.  
+9. Merge the datafile with the subject-level data of interest.  
    a. Load the output in R.  
    b. Shorten the first variable to be scanid only.  
    c. Rename the variables.  
