@@ -175,14 +175,16 @@ scp reconstructionErrorGradient_Ravens.png username@chead.uphs.upenn.edu:/data/j
 ```
 scp percentageImprovementRecError_Ravens.png username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/tablesFigures
 ```  
-4. Use firefox to view on chead and sftp to copy them to local computer (if desired).  
-5. We calculate the reconstruction error as the Frobenius between the data and the estimated non-negative approximation. At the end, two figures are produced. The first gives the reconstruction error as a function of the estimated number of components, while the second one gives its gradient. Look at the gradient plot (the one increasing): the aim is to find the "elbow" of the plot, i.e., when the change seems to saturate. This is your ideal number of components.  
-  NOTE: We chose the following final components for each modality:  
-  CT: 18 (Aris preferred the 18-component solution based on the reconstruction error figures. It is also consistent with his PNAS paper).  
-  Ravens: 26 (Aris preferred the 26-component solution based on the reconstruction error figures. It is also consistent with the pncPreterm paper).  
+4. Use firefox to view on chead and sftp to copy the figures to the local computer (if desired).  
+5. We calculate the reconstruction error for each solution as the Frobenius norm between the CT or RAVENS data matrix and the NMF approximation. We then plot the reconstruction error for all solutions. Three figures are produced.  
+  a. The first figure (`reconstructionError_CT.png` or `reconstructionError_Ravens.png`) gives the reconstruction error as a function of the estimated number of components, while the second figure gives its gradient (`reconstructionErrorGradient_CT.png` or `reconstructionErrorGradient_Ravens.png`). The third figure (`percentageImprovementRecError_CT.png` or `percentageImprovementRecError_Ravens.png`) plots the percentage improvement in the reconstruction error.  
+  b. Look at the gradient plot (`reconstructionErrorGradient_CT.png` or `reconstructionErrorGradient_Ravens.png`). The aim is to find the "elbow" of the plot, i.e., when the change seems to saturate. This is your ideal number of components.  
+  c. NOTE: We chose the following final component solutions for each modality:  
+    1. CT: 18 (After consulting with Aris, we chose the 18-component solution based on the reconstruction error figures and on a split-half reproducibility analysis. It is also consistent with Aris' PNAS paper).  
+    2. Ravens: 26 (After consulting with Aris, we chose the 26-component solution based on the reconstruction error figures and on a split-half reproducibility analysis. It is also consistent with the pncPreterm paper).  
 
 ## Format the Output
-1. Once you've decided on the ideal component number, use the scripts `/cbica/projects/pncNmf/n1396_t1NMF/scripts/formatNmfData_CT.m` and `/cbica/projects/pncNmf/n1396_t1NMF/scripts/formatNmfData_Ravens.m` to convert the .mat output to .csv where each component equals one column (the output will be in `/cbica/projects/pncNmf/n1396_t1NMF/results/CT/NumBases18/OPNMF` or `/cbica/projects/pncNmf/n1396_t1NMF/results/Ravens/NumBases26/OPNMF`).  
+1. Once you've decided on the ideal component number, use the scripts `/cbica/projects/pncNmf/n1396_t1NMF/scripts/formatNmfData_CT.m` and `/cbica/projects/pncNmf/n1396_t1NMF/scripts/formatNmfData_Ravens.m` to convert the .mat output to a .csv file where each column equals one component and each row equals a subject (the output will be in `/cbica/projects/pncNmf/n1396_t1NMF/results/CT/NumBases18/OPNMF` or `/cbica/projects/pncNmf/n1396_t1NMF/results/Ravens/NumBases26/OPNMF`).  
 ```
 cd /cbica/projects/pncNmf/n1396_t1NMF/scripts
 ```  
