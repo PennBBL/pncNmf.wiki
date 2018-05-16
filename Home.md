@@ -132,6 +132,7 @@ NOTE: The amount of time this will take depends on how busy the cluster is, how 
 ## Calculate the Reconstruction Error
   
 1. After running a range of components (2-30, evens), you need to calculate the reconstruction error to help you to determine the ideal number of components to use.  
+  a. First, make sure that the paths to your mask, list of subject data paths, results directory, and figures directory are correctly specified in `calcRecError_CT.m` or `calcRecError_Ravens.m` To run:  
 ```
 ssh username@cbica-cluster.uphs.upenn.edu
 ```  
