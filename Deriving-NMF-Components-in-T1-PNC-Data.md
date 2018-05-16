@@ -436,7 +436,7 @@ get /data/jux/BBL/projects/pncNmf/tablesFigures/CtNmfSignificantComponents.nii.g
 ```
 get /data/jux/BBL/projects/pncNmf/tablesFigures/RavensNmfSignificantComponents.nii.gz
 ```  
-11. Load the file `NMF_preterm_gaFdrComponents.nii.gz` in Caret as described in this tutorial: https://github.com/PennBBL/tutorials/wiki/Caret-Images Use the same settings in Caret, except:  
+11. Load the file `CtNmfSignificantComponents.nii.gz` or `RavensNmfSignificantComponents.nii.gz` in Caret as described in this tutorial: https://github.com/PennBBL/tutorials/wiki/Caret-Images Use the same settings in Caret, except:  
     a. Make Pos Min/Max = 2 and 4.0 (or whatever your t-value ranges is)  
     b. Display mode = Positive  
 
