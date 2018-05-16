@@ -40,7 +40,7 @@ Pehlivanova, M., Wolf, D. H., Sotiras, A., Kaczkurkin, A. N., Moore, T. M., Ciri
   a. Combine the cortical and subcortical priors (areas of coverage).  
      See TemplateCreation wiki (https://github.com/PennBBL/pncReproc2015Scripts/wiki/TemplateCreation) for documentation of how the priors were made.  
   b. Threshold at .01 and binarize to create a liberal mask with continuous coverage and few holes.  
-     NOTE: Systematic tests revealed that the NMF components were more well-defined and interpretable with this liberal mask than with a mask that was created with the method used for CT.  
+     NOTE: Systematic tests revealed that the Ravens NMF components were more well-defined and interpretable with this liberal mask than with a mask that was created with the method used for CT.  
 
 4. Final masks are here:  
  ```
