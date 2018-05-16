@@ -184,7 +184,8 @@ scp percentageImprovementRecError_Ravens.png username@chead.uphs.upenn.edu:/data
     2. Ravens: 26 (After consulting with Aris, we chose the 26-component solution based on the reconstruction error figures and on a split-half reproducibility analysis. It is also consistent with the pncPreterm paper).  
 
 ## Format the Output
-1. Once you've decided on the ideal component number, use the scripts `/cbica/projects/pncNmf/n1396_t1NMF/scripts/formatNmfData_CT.m` and `/cbica/projects/pncNmf/n1396_t1NMF/scripts/formatNmfData_Ravens.m` to convert the .mat output to a .csv file where each column equals one component and each row equals a subject (the output will be in `/cbica/projects/pncNmf/n1396_t1NMF/results/CT/NumBases18/OPNMF` or `/cbica/projects/pncNmf/n1396_t1NMF/results/Ravens/NumBases26/OPNMF`).  
+1. Once you've decided on the ideal component number, use the scripts `/cbica/projects/pncNmf/n1396_t1NMF/scripts/formatNmfData_CT.m` and `/cbica/projects/pncNmf/n1396_t1NMF/scripts/formatNmfData_Ravens.m` to convert the .mat output to a .csv file where each column equals one component and each row equals a subject.  
+  a. The output will be in `/cbica/projects/pncNmf/n1396_t1NMF/results/CT/NumBases18/OPNMF` or `/cbica/projects/pncNmf/n1396_t1NMF/results/Ravens/NumBases26/OPNMF`  
 ```
 cd /cbica/projects/pncNmf/n1396_t1NMF/scripts
 ```  
@@ -202,18 +203,21 @@ formatNmfData_Ravens
 exit
 ```  
 
-2. Add bblid names to the .csv file  
+2. Add bblids (subject identifiers) to the .csv file  
   a. The subjects in the output file are in the exact same order as the bblid list used to run NMF.  
   b. Use cbind to combine the bblids and components using the script `/cbica/projects/pncNmf/n1396_t1NMF/scripts/Add_bblids.R`  
 
-3. Copy to chead  
+3. Copy the .csv files to chead:  
 ```
 scp n1396_Nmf18Bases_CT_bblids.csv username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/subjectData
 ```  
 ```
 scp n1396_Nmf26Bases_Ravens_bblids.csv username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/subjectData
 ```  
-4. Merge the NMF components and subject-level data of interest for your individual project.
+4. The final NMF components are in the data freeze folder:  
+  a. The final NMF data for the 18 CT components is here: /data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/t1struct/n1396_Nmf18Bases_CT_bblids.csv  
+  b. The final NMF data for the 26 Ravens components is here: /data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/t1struct/n1396_Nmf26Bases_Ravens_bblids.csv  
+  c. Merge the NMF components and subject-level data of interest for your individual project.  
 
 
 ## Split Half Reproducibility  
