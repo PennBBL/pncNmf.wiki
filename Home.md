@@ -18,7 +18,7 @@ Pehlivanova, M., Wolf, D. H., Sotiras, A., Kaczkurkin, A. N., Moore, T. M., Ciri
   a. Load the relevant data files  
   b. Transform age from months to years  
   c. Recode male as 0, female as 1 and make sex a factor  
-  d. Define a binary variable for race (white=1; non-white=2) and make the variable a factor  
+  d. Define a binary variable for race (white=1; non-white=0) and make the variable a factor  
   e. Merge the data files  
   f. Exclude based on healthExcludev2 and t1Exclude (and calculate how many are missing at each step)  
   g. Save the .rds subject level data file (n=1396)    
