@@ -373,25 +373,22 @@ To run:
 cd /data/jux/BBL/projects/pncNmf/results/CT/Threshold004Bin
 ```  
 ```
-matlab -nodisplay -nojvm -r "returnNumberOfNeighboorhoods('Basis_*_thr004Bin.nii.gz', 400); exit;"
+matlab -nodisplay -nojvm -r "returnNumberOfNeighboorhoods('Basis_1_thr004Bin.nii.gz', 400); exit;"
 ```  
-Repeat for all 18 components (Basis_1, Basis_2, etc.). Then make a new directory and move the images  
-````mkdir /data/jux/BBL/projects/pncNmf/results/CT/NeighborThresh400
-```  
+Repeat for all 18 components (Basis_1, Basis_2, etc.). Then make a new directory and move the images into it.  
 ```
-mv 
+mkdir /data/jux/BBL/projects/pncNmf/results/CT/NeighborThresh400
 ```  
 3. Mask the thresholded (.004) images by the masks you just created using the scripts `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/MaskByNeighborThr400_ct.sh` and `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/MaskByNeighborThr400_ravens.sh`  
-4. Warp the masked image into 2mm MNI space for loading in caret using the scripts /data/jux/BBL/projects/pncNmf/scripts/pncNmf/WarpThr400ToMNI_ct.sh and /data/jux/BBL/projects/pncNmf/scripts/pncNmf/WarpThr400ToMNI_ravens.sh
-5. Merge all NMF component images into a single 4D image
-   a. NOTE: If you do not have the -1v flag for ls, the images will be merged in the order they are found in the results folder (10, 11, 12, ..., 19, 1, 20, 21, etc.) which is\
- out of order.
-fslmerge -t /data/jux/BBL/projects/pncNmf/results/Ravens/n1394_26RavensNmfComponentsMerged.nii.gz $(ls -1v /data/jux/BBL/projects/pncNmf/results/Ravens/MaskedByNeighborThresh4\
-00_WarpedToMNI/Basis_*_thr004_maskedByNeighborThr400_2mmMNI.nii.gz)
-
-fslmerge -t /data/jux/BBL/projects/pncNmf/results/CT/n1394_18CtNmfComponentsMerged.nii.gz $(ls -1v /data/jux/BBL/projects/pncNmf/results/CT/MaskedByNeighborThresh400_WarpedToM\
-NI/Basis_*_thr004_maskedByNeighborThr400_2mmMNI.nii.gz)
-
+4. Warp the masked image into 2mm MNI space for loading in caret using the scripts `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/WarpThr400ToMNI_ct.sh` and `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/WarpThr400ToMNI_ravens.sh`  
+5. Merge all NMF component images into a single 4D image  
+   a. NOTE: If you do not have the -1v flag for ls, the images will be merged in the order they are found in the results folder (10, 11, 12, ..., 19, 1, 20, 21, etc.) which is out of order.  
+```
+fslmerge -t /data/jux/BBL/projects/pncNmf/results/Ravens/n1394_26RavensNmfComponentsMerged.nii.gz $(ls -1v /data/jux/BBL/projects/pncNmf/results/Ravens/MaskedByNeighborThresh400_WarpedToMNI/Basis_*_thr004_maskedByNeighborThr400_2mmMNI.nii.gz)
+```  
+```
+fslmerge -t /data/jux/BBL/projects/pncNmf/results/CT/n1394_18CtNmfComponentsMerged.nii.gz $(ls -1v /data/jux/BBL/projects/pncNmf/results/CT/MaskedByNeighborThresh400_WarpedToMNI/Basis_*_thr004_maskedByNeighborThr400_2mmMNI.nii.gz)
+```  
 6. Confirm that components are in the 4D image (Note: If you overlay on a template brain, then you will only see the first component)
    a. fslview /data/jux/BBL/projects/pncNmf/scripts/pncNmf/?n1394_26RavensNmfComponentsMerged.nii.gz
    b. Click on the "Movie Mode" button to cycle through all components
