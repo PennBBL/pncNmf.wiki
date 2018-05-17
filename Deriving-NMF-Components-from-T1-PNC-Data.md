@@ -385,28 +385,58 @@ Repeat for all 18 components (Basis_1, Basis_2, etc.). Then make a new directory
 ```
 mkdir /data/jux/BBL/projects/pncNmf/results/CT/NeighborThresh400
 ```  
+```
+mv *_thr004Bin_NeighborThr400.nii.gz /data/jux/BBL/projects/pncNmf/results/CT/NeighborThresh400
+```  
 3. Mask the thresholded (.004) images by the masks you just created using the scripts `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/MaskByNeighborThr400_ct.sh` and `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/MaskByNeighborThr400_ravens.sh`  
+```
+mkdir /data/jux/BBL/projects/pncNmf/results/CT/MaskedByNeighborThresh400
+```  
+```
+./MaskByNeighborThr400_ct.sh
+```  
+```
+mkdir /data/jux/BBL/projects/pncNmf/results/Ravens/MaskedByNeighborThresh400
+```  
+```
+./MaskByNeighborThr400_ravens.sh
+```  
 4. Warp the masked image into 2mm MNI space for loading in caret using the scripts `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/WarpThr400ToMNI_ct.sh` and `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/WarpThr400ToMNI_ravens.sh`  
+```
+mkdir /data/jux/BBL/projects/pncNmf/results/CT/MaskedByNeighborThresh400_WarpedToMNI
+```  
+```
+./WarpThr400ToMNI_ct.sh
+```  
+```
+mkdir /data/jux/BBL/projects/pncNmf/results/Ravens/MaskedByNeighborThresh400_WarpedToMNI
+```  
+```
+./WarpThr400ToMNI_ravens.sh
+```  
 5. Merge all NMF component images into a single 4D image  
    NOTE: If you do not have the -1v flag for ls, the images will be merged in the order they are found in the results folder (10, 11, 12, ..., 19, 1, 20, 21, etc.) which is out of order.  
 ```
-fslmerge -t /data/jux/BBL/projects/pncNmf/results/Ravens/n1394_26RavensNmfComponentsMerged.nii.gz $(ls -1v /data/jux/BBL/projects/pncNmf/results/Ravens/MaskedByNeighborThresh400_WarpedToMNI/Basis_*_thr004_maskedByNeighborThr400_2mmMNI.nii.gz)
+fslmerge -t /data/jux/BBL/projects/pncNmf/results/CT/n1396_18CtNmfComponentsMerged.nii.gz $(ls -1v /data/jux/BBL/projects/pncNmf/results/CT/MaskedByNeighborThresh400_WarpedToMNI/Basis_*_thr004_maskedByNeighborThr400_2mmMNI.nii.gz)
 ```  
 ```
-fslmerge -t /data/jux/BBL/projects/pncNmf/results/CT/n1394_18CtNmfComponentsMerged.nii.gz $(ls -1v /data/jux/BBL/projects/pncNmf/results/CT/MaskedByNeighborThresh400_WarpedToMNI/Basis_*_thr004_maskedByNeighborThr400_2mmMNI.nii.gz)
+fslmerge -t /data/jux/BBL/projects/pncNmf/results/Ravens/n1396_26RavensNmfComponentsMerged.nii.gz $(ls -1v /data/jux/BBL/projects/pncNmf/results/Ravens/MaskedByNeighborThresh400_WarpedToMNI/Basis_*_thr004_maskedByNeighborThr400_2mmMNI.nii.gz)
 ```  
 6. Confirm that components are in the 4D image (Note: If you overlay on a template brain, then you will only see the first component)  
    a. Click on the "Movie Mode" button to cycle through all components  
       NOTE: Each volume = 1 component (they are listed as 0-25, not 1-26 in fslview but this does not affect the `CompositeNmfBrainImage.R` script).  
 ```
-fslview /data/jux/BBL/projects/pncNmf/results/CT/n1394_18CtNmfComponentsMerged.nii.gz
+fslview /data/jux/BBL/projects/pncNmf/results/CT/n1396_18CtNmfComponentsMerged.nii.gz
 ```  
 ```
-fslview /data/jux/BBL/projects/pncNmf/results/Ravens/n1394_26RavensNmfComponentsMerged.nii.gz
+fslview /data/jux/BBL/projects/pncNmf/results/Ravens/n1396_26RavensNmfComponentsMerged.nii.gz
 ```  
 7. Warp and binarize the mask using the script `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/WarpBinMask.sh`  
+```
+./WarpBinMask.sh
+```  
 8. Use the script `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/CompositeNmfBrainImage.R` to assign a p-value or t-value to each component for loading into caret.  
-   NOTE: You will need to run a lm or gam model to see which NMF components you want to plot.  
+   NOTE: You will need to run a lm or gam model to see which NMF components you want to plot. This example script was made for the T1Bifactors project.  
 9. Look at the output  
 ```
 cd /data/jux/BBL/projects/pncNmf/tablesFigures/CT
@@ -429,7 +459,7 @@ fslview /share/apps/fsl/5.0.8/data/standard/MNI152_T1_2mm_brain.nii.gz CtNmfSign
 ```
 fslview /share/apps/fsl/5.0.8/data/standard/MNI152_T1_2mm_brain.nii.gz RavensNmfSignificantComponents.nii.gz -b 2,4.5 -l Red-Yellow &
 ```  
-10. Use sftp to download the composite image to the local computer (the files will be in `Machintosh HD/Users/antoniak` or look for it in "All My Files").  
+10. Use sftp to download the composite image to the local computer (the files will be in `Machintosh HD/Users/{username}` or look for it in "All My Files").  
 ```
 get /data/jux/BBL/projects/pncNmf/tablesFigures/CtNmfSignificantComponents.nii.gz
 ```  
