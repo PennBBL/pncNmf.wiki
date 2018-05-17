@@ -461,6 +461,9 @@ fslview /share/apps/fsl/5.0.8/data/standard/MNI152_T1_2mm_brain.nii.gz RavensNmf
 ```  
 10. Use sftp to download the composite image to the local computer (the files will be in `Machintosh HD/Users/{username}` or look for it in "All My Files").  
 ```
+sftp username@chead.uphs.upenn.edu
+```  
+```
 get /data/jux/BBL/projects/pncNmf/tablesFigures/CtNmfSignificantComponents.nii.gz
 ```  
 ```
