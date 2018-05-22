@@ -245,7 +245,7 @@ scp n1396_Nmf26Bases_Ravens_bblids.csv username@chead.uphs.upenn.edu:/data/jux/B
          NOTE: This split half command will create slightly different train and test samples every time, so save your results.  
 2. Run NMF as usual on the train and test sets separately for the ideal component number only (e.g., 18 for CT or 26 for Ravens).  
 3. Calculate the reproducibility between the train and test sets.  
-   a. First, check that the figure paths and names are specified correctly in `evaluateReproducibility.m` To run:  
+   a. First, check that the figure paths and names are specified correctly in `evaluateReproducibility_*.m` To run:  
 ```
 ssh username@cbica-cluster.uphs.upenn.edu
 ```  
@@ -262,11 +262,11 @@ matlab -nodesktop
 addpath('/sbia/sbiasfw/external/matlab/extras/nifti/20130306/')
 ```
 ```
-evaluateReproducibility('/cbica/projects/pncNmf/n1396_t1NMF/results/CT_train','/cbica/projects/pncNmf/n1396_t1NMF/results/CT_test')
+evaluateReproducibility_ct('/cbica/projects/pncNmf/n1396_t1NMF/results/CT_train','/cbica/projects/pncNmf/n1396_t1NMF/results/CT_test')
 ```  
 OR
 ```
-evaluateReproducibility('/cbica/projects/pncNmf/n1396_t1NMF/results/Ravens_train','/cbica/projects/pncNmf/n1396_t1NMF/results/Ravens_test')
+evaluateReproducibility_ravens('/cbica/projects/pncNmf/n1396_t1NMF/results/Ravens_train','/cbica/projects/pncNmf/n1396_t1NMF/results/Ravens_test')
 ```  
 4. This will produce three split-sample reproducibility figures here: `/cbica/projects/pncNmf/n1396_t1NMF/figures`  
    a. Adjusted Rand Index (`AdjustedRandIndex_CT.png` or `AdjustedRandIndex_Ravens.png`)  
