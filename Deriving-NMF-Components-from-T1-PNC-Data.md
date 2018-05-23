@@ -273,7 +273,7 @@ evaluateReproducibility_ravens('/cbica/projects/pncNmf/n1396_t1NMF/results/Raven
    b. Mean Inner Product (`MeanInnerProduct_CT.png` or `MeanInnerProduct_Ravens.png`)  
    c. Median Inner Product (`MedianInnerProduct_CT.png` or `MedianInnerProduct_Ravens.png`)  
 5. The main figure to look at is the Adjusted Rand Index (ARI).  
-   a. You want to see a high ARI for your chosen cluster solution.  
+   a. You want to see a high ARI for your chosen cluster solution. The actual ARI numbers for each solution (2-30, evens) are printed out on the command line after the `evaluateReproducibility_*` script is done running. Take a screen shot of these ARIs for reference later.  
    NOTE: Previously, Aris was using only the average value between matched components to evaluate reproducibility. This has the disadvantage that the values usually decrease as the number of components increases. Thus, his script also now calculates the Adjusted Rand Index between clustering results obtained from the NMF components (he derives a hard clustering solution by using a winner takes all strategy). This index is adjusted for the chance grouping of elements, thus being insensitive to the number of components used.  
 
 ## Apply CT NMF Weights To Jacobian or Ravens Images  
