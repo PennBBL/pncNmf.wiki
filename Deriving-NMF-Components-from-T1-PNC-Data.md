@@ -262,11 +262,11 @@ matlab -nodesktop
 addpath('/sbia/sbiasfw/external/matlab/extras/nifti/20130306/')
 ```
 ```
-evaluateReproducibility_ct('/cbica/projects/pncNmf/n1396_t1NMF/results/CT_train','/cbica/projects/pncNmf/n1396_t1NMF/results/CT_test')
+[meanInner,medianInner,ARI,sortedBasisNum] = evaluateReproducibility_ct('/cbica/projects/pncNmf/n1396_t1NMF/results/CT_train','/cbica/projects/pncNmf/n1396_t1NMF/results/CT_test')
 ```  
 OR
 ```
-evaluateReproducibility_ravens('/cbica/projects/pncNmf/n1396_t1NMF/results/Ravens_train','/cbica/projects/pncNmf/n1396_t1NMF/results/Ravens_test')
+[meanInner,medianInner,ARI,sortedBasisNum] = evaluateReproducibility_ravens('/cbica/projects/pncNmf/n1396_t1NMF/results/Ravens_train','/cbica/projects/pncNmf/n1396_t1NMF/results/Ravens_test')
 ```  
 4. This will produce three split-sample reproducibility figures here: `/cbica/projects/pncNmf/n1396_t1NMF/figures`  
    a. Adjusted Rand Index (`AdjustedRandIndex_CT.png` or `AdjustedRandIndex_Ravens.png`)  
