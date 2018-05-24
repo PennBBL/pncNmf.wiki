@@ -1,7 +1,7 @@
 Author: Antonia Kaczkurkin    |    Date: 05/16/2018     |     Replicator: Anup Sharma 
 
 ## Goal
-To implement non-negative matrix factorization (NMF), an advanced multivariate analysis technique for identifying brain regions that co-vary across individuals in a consistent way ([Sotiras et. al 2015](https://www.sciencedirect.com/science/article/pii/S1053811914009756?via%3Dihub), [Sotiras et. al 2017](http://www.pnas.org/content/114/13/3527))..
+To implement non-negative matrix factorization (NMF), an advanced multivariate analysis technique for identifying brain regions that co-vary across individuals in a consistent way ([Sotiras et. al 2015](https://www.sciencedirect.com/science/article/pii/S1053811914009756?via%3Dihub), [Sotiras et. al 2017](http://www.pnas.org/content/114/13/3527)).
 
 ## Published Examples
 Nassar,† R., Kaczkurkin,† A. N., Xia, C., Sotiras, A., Pehlivanova, M., Moore, T. M., Garcia de La Garza, A., Roalf, D. R., Rosen, A., Lorch, S., Ruparel, K., Shinohara, R. T., Davatzikos, C., Gur, R. C., Gur, R. E., & Satterthwaite, T. D. (2018). Gestational age is dimensionally associated with structural brain network abnormalities across development. Cerebral Cortex.  
@@ -76,7 +76,7 @@ Below are the steps for how the final NMF components in the data freeze were der
 
 3. Zip the files using the script `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/ZipFiles.sh`  
 
-4. Then copy them to CBICA       
+4. Then copy them to the CBICA cluster       
 ```
 ssh username@cbica-cluster.uphs.upenn.edu
 ```  
@@ -115,7 +115,7 @@ chmod -R g+rwX CT_smoothed4mm/
 chmod -R g+rwX Ravens_smoothed8mm/
 ```  
 
-7. Copy the list of bblids and scanids from chead to cbica.            
+7. Copy the list of bblids and scanids from the chead to cbica cluster.            
 ```
 scp -r username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/subjectData/n1396_T1_bblids_scanids.csv /cbica/projects/pncNmf/n1396_t1NMF/subjectData
 ```  
