@@ -1,7 +1,7 @@
 Author: Antonia Kaczkurkin    |    Date: 05/16/2018     |     Replicator: Anup Sharma 
 
 ## Goal
-To implement non-negative matrix factorization (NMF), an advanced multivariate analysis technique for identifying brain regions that co-vary across individuals in a consistent way (Sotiras et al. 2015, 2017).
+To implement non-negative matrix factorization (NMF), an advanced multivariate analysis technique for identifying brain regions that co-vary across individuals in a consistent way ([Sotiras et. al 2015](https://www.sciencedirect.com/science/article/pii/S1053811914009756?via%3Dihub), [Sotiras et. al 2017](http://www.pnas.org/content/114/13/3527))..
 
 ## Published Examples
 Nassar,† R., Kaczkurkin,† A. N., Xia, C., Sotiras, A., Pehlivanova, M., Moore, T. M., Garcia de La Garza, A., Roalf, D. R., Rosen, A., Lorch, S., Ruparel, K., Shinohara, R. T., Davatzikos, C., Gur, R. C., Gur, R. E., & Satterthwaite, T. D. (2018). Gestational age is dimensionally associated with structural brain network abnormalities across development. Cerebral Cortex.  
@@ -472,4 +472,3 @@ get /data/jux/BBL/projects/pncNmf/tablesFigures/RavensNmfSignificantComponents.n
 11. Load the file `CtNmfSignificantComponents.nii.gz` or `RavensNmfSignificantComponents.nii.gz` in Caret as described in this tutorial: https://github.com/PennBBL/tutorials/wiki/Caret-Images Use the same settings in Caret, except:  
     a. Make Pos Min/Max = 2 and 4.0 (or whatever your t-value ranges is)  
     b. Display mode = Positive  
-
