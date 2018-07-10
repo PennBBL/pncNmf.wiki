@@ -52,7 +52,7 @@ Below are the steps for how the final NMF components in the data freeze were der
 
 3. The Ravens script will:  
   a. Combine the cortical and subcortical priors (areas of coverage).  
-     See [TemplateCreation wik](https://github.com/PennBBL/pncReproc2015Scripts/wiki/TemplateCreation) for documentation of how the priors were made.  
+     See [TemplateCreation wiki](https://github.com/PennBBL/pncReproc2015Scripts/wiki/TemplateCreation) for documentation of how the priors were made.  
   b. Threshold at .01 and binarize to create a liberal mask with continuous coverage and few holes.  
      NOTE: Systematic tests revealed that the Ravens NMF components were more well-defined and interpretable with this liberal mask than with a mask that was created with the method used for CT.  
 
