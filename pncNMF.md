@@ -123,7 +123,7 @@ chmod -R g+rwX Ravens_smoothed8mm/
 scp -r username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/subjectData/n1396_T1_bblids_scanids.csv /cbica/projects/pncNmf/n1396_t1NMF/subjectData
 ```  
 
-8. Create a text file with the image paths on CBICA using the script [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/GetFilePaths.sh`](https://github.com/PennBBL/pncNMF/blob/master/GetFilePaths.sh)  
+8. Create a text file with the image paths on CBICA using the script [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/GetFilePaths.sh`]()  
 
 9. Copy the mask from chead to cbica  
 ```
@@ -135,7 +135,7 @@ scp -r username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/masks/ravensM
 10. Run NMF  
     a. First, check that the output directory for the error log files (lines 26 and 28) is correctly specified in [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/submit_script_extractBasesMT.sh`]()  
     b. Second, make sure your email address is correctly specified in `submit_script_extractBasesMT.sh`. On line 31, add the email address where you want to receive alerts about the script starting and finishing.  
-    c.  The scripts `/cbica/projects/pncNmf/n1396_t1NMF/scripts/Run_NMF_CT.sh` or `/cbica/projects/pncNmf/n1396_t1NMF/scripts/Run_NMF_Ravens.sh` will run NMF. This will call `submit_script_extractBasesMT.sh` to run NMF for multiple component solutions (2-30, evens). To run the script type:  
+    c.  The scripts [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/Run_NMF_CT.sh`]() or [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/Run_NMF_Ravens.sh`]() will run NMF. This will call `submit_script_extractBasesMT.sh` to run NMF for multiple component solutions (2-30, evens). To run the script type:  
 ```
 ./Run_NMF_CT.sh
 ```  
@@ -149,7 +149,7 @@ NOTE: The amount of time this will take depends on how busy the cluster is, how 
 ## Calculate the Reconstruction Error
   
 1. After running a range of components (2-30, evens), you need to calculate the reconstruction error to help you to determine the ideal number of components to use.  
-  a. First, make sure that the paths to your mask, list of subject data paths, results directory, and figures directory are correctly specified in `calcRecError_CT.m` or `calcRecError_Ravens.m` To run:  
+  a. First, make sure that the paths to your mask, list of subject data paths, results directory, and figures directory are correctly specified in [`calcRecError_CT.m`]() or [`calcRecError_Ravens.m`]() To run:  
 ```
 ssh username@cbica-cluster.uphs.upenn.edu
 ```  
