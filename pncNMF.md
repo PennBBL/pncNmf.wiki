@@ -90,15 +90,18 @@ scp -r username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/images/n1396_
 scp -r username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/images/n1396_RavensData_smoothed8mm.tar.gz /cbica/projects/pncNmf/n1396_t1NMF/images/Ravens_smoothed8mm
 ```  
 
-5. Extract the files (can also delete the tar file)  
+5. Extract the files, delete the tar file, and check that the correct number of files was copied over.  
 ```
 tar -xvf n1396_CtData_smoothed4mm.tar.gz
 ```  
 ```
-tar -xvf n1396_RavensData_smoothed8mm.tar.gz
+rm n1396_CtData_smoothed4mm.tar.gz
 ```  
 ```
-rm n1396_CtData_smoothed4mm.tar.gz
+ls -1 | wc -l
+```  
+```
+tar -xvf n1396_RavensData_smoothed8mm.tar.gz
 ```  
 ```
 rm n1396_RavensData_smoothed8mm.tar.gz
