@@ -28,7 +28,7 @@ Below are the steps for how the final NMF components in the data freeze were der
 
 ## Prep Data
 
-1. Use the script `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/DataPrep.R` to preprocess the data. This script will:  
+1. Use the script [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/DataPrep.R`](https://github.com/PennBBL/pncNMF/blob/master/DataPrep.R) to preprocess the data. This script will:  
   a. Load the relevant data files  
   b. Transform age from months to years  
   c. Recode male as 0, female as 1 and make sex a factor  
@@ -40,7 +40,7 @@ Below are the steps for how the final NMF components in the data freeze were der
 
 ## Create Modality Specific Masks
 
-1. Use the scripts `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/MakeCtMask.sh` or `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/MakeRavensMask.sh` to create modality-specific masks.  
+1. Use the scripts [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/MakeCtMask.sh`](https://github.com/PennBBL/pncNMF/blob/master/MakeCtMask.sh) or [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/MakeRavensMask.sh`](https://github.com/PennBBL/pncNMF/blob/master/MakeRavensMask.sh) to create modality-specific masks.  
   NOTE: For the Ravens mask, we decided not to include cerebellum. Also, there may be problems applying NMF to GMD due to the very restrictive mask required to remove white matter, so we do not include GMD in these instructions.
 
 2. The CT script will:  
@@ -52,7 +52,7 @@ Below are the steps for how the final NMF components in the data freeze were der
 
 3. The Ravens script will:  
   a. Combine the cortical and subcortical priors (areas of coverage).  
-     See TemplateCreation wiki (https://github.com/PennBBL/pncReproc2015Scripts/wiki/TemplateCreation) for documentation of how the priors were made.  
+     See [TemplateCreation wik](https://github.com/PennBBL/pncReproc2015Scripts/wiki/TemplateCreation) for documentation of how the priors were made.  
   b. Threshold at .01 and binarize to create a liberal mask with continuous coverage and few holes.  
      NOTE: Systematic tests revealed that the Ravens NMF components were more well-defined and interpretable with this liberal mask than with a mask that was created with the method used for CT.  
 
@@ -66,15 +66,15 @@ Below are the steps for how the final NMF components in the data freeze were der
 
 ## NMF Analyses
 
-1. Look for missing data using the scripts, `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/FindMissingCt.sh` and `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/FindMissingRavens.sh`  
+1. Look for missing data using the scripts, [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/FindMissingCt.sh`](https://github.com/PennBBL/pncNMF/blob/master/FindMissingCt.sh) and [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/FindMissingRavens.sh`](https://github.com/PennBBL/pncNMF/blob/master/FindMissingRavens.sh)  
   a. This script will output a file in subjectData only if missing data is found.  
 
-2. Smooth the data and save the filenames into a text file for zipping the data using the scripts, `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/Smooth_Ct.sh` or `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/Smooth_Ravens.sh`     
+2. Smooth the data and save the filenames into a text file for zipping the data using the scripts, [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/Smooth_Ct.sh`](https://github.com/PennBBL/pncNMF/blob/master/Smooth_Ct.sh) or [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/Smooth_Ravens.sh`](https://github.com/PennBBL/pncNMF/blob/master/Smooth_Ravens.sh)     
   a. To check that the correct number of smoothed files are in the directory:  
   `ls -1 | wc -l`    
   NOTE: After systematic testing, we settled on 4mm FWHM smoothing for CT and 8mm FWHM smoothing for Ravens.  
 
-3. Zip the files using the script `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/ZipFiles.sh`  
+3. Zip the files using the script [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/ZipFiles.sh`](https://github.com/PennBBL/pncNMF/blob/master/ZipFiles.sh)  
 
 4. Then copy them to the CBICA cluster       
 ```
@@ -120,7 +120,7 @@ chmod -R g+rwX Ravens_smoothed8mm/
 scp -r username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/subjectData/n1396_T1_bblids_scanids.csv /cbica/projects/pncNmf/n1396_t1NMF/subjectData
 ```  
 
-8. Create a text file with the image paths on CBICA using the script `/cbica/projects/pncNmf/n1396_t1NMF/scripts/GetFilePaths.sh`  
+8. Create a text file with the image paths on CBICA using the script [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/GetFilePaths.sh`](https://github.com/PennBBL/pncNMF/blob/master/GetFilePaths.sh)  
 
 9. Copy the mask from chead to cbica  
 ```
@@ -130,7 +130,7 @@ scp -r username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/masks/ctMask/
 scp -r username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/masks/ravensMask/n1396_ravensMask_thr01_2mm.nii.gz /cbica/projects/pncNmf/n1396_t1NMF/masks
 ```  
 10. Run NMF  
-    a. First, check that the output directory for the error log files (lines 26 and 28) is correctly specified in `/cbica/projects/pncNmf/n1396_t1NMF/scripts/submit_script_extractBasesMT.sh`  
+    a. First, check that the output directory for the error log files (lines 26 and 28) is correctly specified in [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/submit_script_extractBasesMT.sh`]()  
     b. Second, make sure your email address is correctly specified in `submit_script_extractBasesMT.sh`. On line 31, add the email address where you want to receive alerts about the script starting and finishing.  
     c.  The scripts `/cbica/projects/pncNmf/n1396_t1NMF/scripts/Run_NMF_CT.sh` or `/cbica/projects/pncNmf/n1396_t1NMF/scripts/Run_NMF_Ravens.sh` will run NMF. This will call `submit_script_extractBasesMT.sh` to run NMF for multiple component solutions (2-30, evens). To run the script type:  
 ```
@@ -159,6 +159,7 @@ cd /cbica/projects/pncNmf/n1396_t1NMF/scripts
 ```
 matlab -nodesktop
 ```  
+The files in '/sbia/sbiasfw/external/matlab/extras/nifti/20130306/' are located in GitHub here: [matlabFiles](https://github.com/PennBBL/pncNMF/tree/master/matlabFiles)
 ```
 addpath('/sbia/sbiasfw/external/matlab/extras/nifti/20130306/')
 ```  
