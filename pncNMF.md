@@ -348,6 +348,81 @@ username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/subjectData/
    d. Make the new variables numeric.  
    e. Merge with the subject level data and save.  
 
+## MAKE PUBLICATION QUALITY NMF IMAGES IN CARET  
+
+To generate brain images using Caret (a free, open-source, software package for structural and functional visualization of the cerebral and cerebellar cortex).  
+1. Zip the NMF component files  
+```
+ssh username@cbica-cluster.uphs.upenn.edu
+```  
+```
+sudo -u pncnmf sudosh
+```  
+```
+cd /cbica/projects/pncNmf/n1396_t1NMF/results/CT/NumBases18/OPNMF/niiImg
+```  
+```
+tar -cvf NMF18components_CT.tar.gz Basis_*
+```  
+```
+cd /cbica/projects/pncNmf/n1396_t1NMF/results/Ravens/NumBases26/OPNMF/niiImg
+```  
+```
+tar -cvf NMF26components_Ravens.tar.gz Basis_*  
+```  
+2. Copy the files to chead  
+```
+scp -r NMF18components_CT.tar.gz username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/results/CT
+```  
+```
+scp -r NMF26components_Ravens.tar.gz username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/results/Ravens
+```  
+3. Go to the folder on chead, unzip the files, and remove the tar file  
+```
+cd /data/joy/BBL/projects/pncNmf/results/CT
+```  
+```
+tar -xvf NMF18components_CT.tar.gz
+```  
+```
+rm NMF18components_CT.tar.gz
+```  
+```
+cd /data/joy/BBL/projects/pncNmf/results/Ravens
+```  
+```
+tar -xvf NMF26components_Ravens.tar.gz
+```  
+```
+rm NMF26components_Ravens.tar.gz
+```  
+4. Look at the results
+```
+cd /data/jux/BBL/projects/pncNmf/results/CT
+```  
+```
+fslview /data/jux/BBL/studies/pnc/template/pnc_template_brain_2mm.nii.gz $(for i in {1..18}; do echo `ls Basis_${i}.nii ` -b 0.004,0.04 -l Hot ; done) &
+```  
+```
+cd /data/jux/BBL/projects/pncNmf/results/Ravens
+```  
+```
+fslview /data/jux/BBL/studies/pnc/template/pnc_template_brain_2mm.nii.gz $(for i in {1..26}; do echo `ls Basis_${i}.nii ` -b 0.004,0.04 -l Hot ; done) &
+```  
+5. Warp your NMF component .nii files into MNI space for caret:
+   a. Use the scripts [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/WarpEachToMNI_CT.sh`]() and [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/WarpEachToMNI_Ravens.sh`]()  
+6. Use sftp to download the MNI space files to the local computer (the files will be in Machintosh HD/Users/username or look for them in "All My Files").  
+```
+sftp username@chead.uphs.upenn.edu
+```  
+```
+get /data/jux/BBL/projects/pncNmf/results/CT/EachComponentWarpedToMNI/CT_NMF*
+```  
+```
+get /data/jux/BBL/projects/pncNmf/results/Ravens/EachComponentWarpedToMNI/Ravens_NMF*
+```  
+7. Load the files in Caret as described in the [Caret Images tutorial].(https://github.com/PennBBL/tutorials/wiki/Caret-Images)  
+
 ## Make a Single Figure with Multiple NMF Components  
 
 1. Threshold and binarize each image using the scripts [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/ThresholdBinarizeCtNMF.sh`]() and [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/ThresholdBinarizeRavensNMF.sh`]() These scripts will:  
