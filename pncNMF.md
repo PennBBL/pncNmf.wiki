@@ -112,10 +112,10 @@ ls -1 | wc -l
 
 6. Permissions: If you need to allow others permission to access the directory, use:      
 ```
-chmod -R g+rwX CT_smoothed4mm/
+chmod -R 770 CT_smoothed4mm/
 ```  
 ```
-chmod -R g+rwX Ravens_smoothed8mm/
+chmod -R 770 Ravens_smoothed8mm/
 ```  
 
 7. Copy the list of bblids and scanids from the chead to cbica cluster.            
@@ -135,7 +135,8 @@ scp -r username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/masks/ravensM
 10. Run NMF  
     a. First, check that the output directory for the error log files (lines 26 and 28) is correctly specified in [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/submit_script_extractBasesMT.sh`]()  
     b. Second, make sure your email address is correctly specified in `submit_script_extractBasesMT.sh`. On line 31, add the email address where you want to receive alerts about the script starting and finishing.  
-    c.  The scripts [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/Run_NMF_CT.sh`]() or [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/Run_NMF_Ravens.sh`]() will run NMF. This will call `submit_script_extractBasesMT.sh` to run NMF for multiple component solutions (2-30, evens). To run the script type:  
+    c. Third, make sure the script `extractBasesMT` is saved in your scripts folder. This is a link to `/sbia/home/sotirasa/Code/Internal/BLSA-HCMA-Test/extractBasesMT` which is the code for NMF. We do not alter this code.
+    d. The scripts [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/Run_NMF_CT.sh`]() or [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/Run_NMF_Ravens.sh`]() will run NMF. This will call `submit_script_extractBasesMT.sh` to run NMF for multiple component solutions (2-30, evens). To run the script type:  
 ```
 ./Run_NMF_CT.sh
 ```  
@@ -162,10 +163,10 @@ cd /cbica/projects/pncNmf/n1396_t1NMF/scripts
 ```
 matlab -nodesktop
 ```  
-The files in '/sbia/sbiasfw/external/matlab/extras/nifti/20130306/' are located in GitHub here: [matlabFiles](https://github.com/PennBBL/pncNMF/tree/master/matlabFiles)
 ```
 addpath('/sbia/sbiasfw/external/matlab/extras/nifti/20130306/')
 ```  
+The files in '/sbia/sbiasfw/external/matlab/extras/nifti/20130306/' are located in GitHub here: [matlabFiles](https://github.com/PennBBL/pncNMF/tree/master/matlabFiles)
 ```
 calcRecError_CT
 ```  
@@ -202,7 +203,7 @@ scp percentageImprovementRecError_Ravens.png username@chead.uphs.upenn.edu:/data
     2. Ravens: 26 (After consulting with Aris, we chose the 26-component solution based on the reconstruction error figures and on a split-half reproducibility analysis. It is also consistent with the pncPreterm paper).  
 
 ## Format the Output
-1. Once you've decided on the ideal component number, use the scripts `/cbica/projects/pncNmf/n1396_t1NMF/scripts/formatNmfData_CT.m` and `/cbica/projects/pncNmf/n1396_t1NMF/scripts/formatNmfData_Ravens.m` to convert the .mat output to a .csv file where each column equals one component and each row equals a subject.  
+1. Once you've decided on the ideal component number, use the scripts [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/formatNmfData_CT.m`]() and [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/formatNmfData_Ravens.m`]() to convert the .mat output to a .csv file where each column equals one component and each row equals a subject.  
   a. The output will be in `/cbica/projects/pncNmf/n1396_t1NMF/results/CT/NumBases18/OPNMF` or `/cbica/projects/pncNmf/n1396_t1NMF/results/Ravens/NumBases26/OPNMF`  
 ```
 cd /cbica/projects/pncNmf/n1396_t1NMF/scripts
@@ -223,7 +224,7 @@ exit
 
 2. Add bblids (subject identifiers) to the .csv file  
   a. The subjects in the output file are in the exact same order as the bblid list used to run NMF.  
-  b. Use cbind to combine the bblids and components using the script `/cbica/projects/pncNmf/n1396_t1NMF/scripts/Add_bblids.R`  
+  b. Use cbind to combine the bblids and components using the script [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/Add_bblids.R`]()  
 
 3. Copy the .csv files to chead:  
 ```
@@ -236,7 +237,7 @@ scp n1396_Nmf26Bases_Ravens_bblids.csv username@chead.uphs.upenn.edu:/data/jux/B
 ## Split Half Reproducibility  
 
 1. Split the data set into two equal halves for testing reproducibility.  
-   a. Use the script `/data/jux/BBL/projects/pncNmf/scripts/SplitHalfSample.rmd` to split the file into train and test subsets that are matched on Overall Psychopathology.  
+   a. Use the script [`/data/jux/BBL/projects/pncNmf/scripts/SplitHalfSample.rmd`]() to split the file into train and test subsets that are matched on Overall Psychopathology.  
       NOTE: You will need to run this script in RStudio because it is a .rmd file that will output several histograms.  
       1. Mount the chead drive on your local computer.  
       2. Navigate to `/data/jux/BBL/projects/pncNmf/scripts` in the Mac Finder window.  
@@ -247,9 +248,11 @@ scp n1396_Nmf26Bases_Ravens_bblids.csv username@chead.uphs.upenn.edu:/data/jux/B
          a. 2 lists of bblids for the train and test samples (for input into NMF)  
          b. 2 files with bblids plus demographics for the train and test samples (for checking whether the groups differ in terms of age, sex, etc.)  
          NOTE: This split half command will create slightly different train and test samples every time, so save your results.  
-2. Run NMF as usual on the train and test sets separately for the ideal component number only (e.g., 18 for CT or 26 for Ravens).  
+2. Run NMF as usual on the train and test sets separately for the ideal component number only (e.g., 18 for CT or 26 for Ravens). Use the scripts [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/GetFilePaths_train.sh`]() and [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/GetFilePaths_test.sh`]() to pull the paths for the train or test datasets. The scripts for running NMF on the CT data are: [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/Run_NMF_CT_train.sh`]() and [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/Run_NMF_CT_test.sh`]() or for Ravens data: [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/Run_NMF_Ravens_train.sh`]() and [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/Run_NMF_Ravens_test.sh`]()
 3. Calculate the reproducibility between the train and test sets.  
-   a. First, check that the figure paths and names are specified correctly in `evaluateReproducibility_*.m` To run:  
+   a. First, check that the figure paths and names are specified correctly in [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/evaluateReproducibility_ct.m`]() or [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/evaluateReproducibility_ravens.m`]()  
+   b. Second, the `evaluateReproducibility` script requires the following function scripts be saved in the same folder: [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/clustering_adjustedRand_fast.m`]() and [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/Hungarian.m`]()  
+4. To run:  
 ```
 ssh username@cbica-cluster.uphs.upenn.edu
 ```  
@@ -264,7 +267,8 @@ matlab -nodesktop
 ```  
 ```
 addpath('/sbia/sbiasfw/external/matlab/extras/nifti/20130306/')
-```
+```  
+The files in '/sbia/sbiasfw/external/matlab/extras/nifti/20130306/' are located in GitHub here: [matlabFiles](https://github.com/PennBBL/pncNMF/tree/master/matlabFiles)
 ```
 [meanInner,medianInner,ARI,sortedBasisNum] = evaluateReproducibility_ct('/cbica/projects/pncNmf/n1396_t1NMF/results/CT_train','/cbica/projects/pncNmf/n1396_t1NMF/results/CT_test')
 ```  
@@ -272,16 +276,16 @@ OR
 ```
 [meanInner,medianInner,ARI,sortedBasisNum] = evaluateReproducibility_ravens('/cbica/projects/pncNmf/n1396_t1NMF/results/Ravens_train','/cbica/projects/pncNmf/n1396_t1NMF/results/Ravens_test')
 ```  
-4. This will produce three split-sample reproducibility figures here: `/cbica/projects/pncNmf/n1396_t1NMF/figures`  
+5. This will produce three split-sample reproducibility figures here: `/cbica/projects/pncNmf/n1396_t1NMF/figures`  
    a. Adjusted Rand Index (`AdjustedRandIndex_CT.png` or `AdjustedRandIndex_Ravens.png`)  
    b. Mean Inner Product (`MeanInnerProduct_CT.png` or `MeanInnerProduct_Ravens.png`)  
    c. Median Inner Product (`MedianInnerProduct_CT.png` or `MedianInnerProduct_Ravens.png`)  
-5. The main figure to look at is the Adjusted Rand Index (ARI).  
-   a. You want to see a high ARI for your chosen cluster solution. The actual ARI numbers for each solution (2-30, evens) are printed out on the command line after the `evaluateReproducibility_*` script is done running. Take a screen shot of these ARIs for reference later.  
+6. The main figure to look at is the Adjusted Rand Index (ARI).  
+   a. You want to see a high ARI for your chosen cluster solution. The actual ARI numbers for each solution (2-30, evens) are printed out on the command line after the `evaluateReproducibility` script is done running. Take a screen shot of these ARIs for reference later.  
    NOTE: Previously, Aris was using only the average value between matched components to evaluate reproducibility. This has the disadvantage that the values usually decrease as the number of components increases. Thus, his script also now calculates the Adjusted Rand Index between clustering results obtained from the NMF components (he derives a hard clustering solution by using a winner takes all strategy). This index is adjusted for the chance grouping of elements, thus being insensitive to the number of components used.  
 
 ## Apply CT NMF Weights To Jacobian or Ravens Images  
-1. On chead, use the script `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/ResliceDownsampleSmooth_Jacobian.sh` which will:  
+1. On chead, use the script [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/ResliceDownsampleSmooth_Jacobian.sh`]() which will:  
    a. Reslice the Jacobian images to 2mm isotropic with antsapplytransforms (this also downsamples the images to 2mm)  
    b. Smooth the images (2mm FWHM) using fslmaths  
 2. Zip the files  
@@ -305,9 +309,9 @@ rm n1396_Jacobian_ReslicedDownsampledSmoothed2mm.tar.gz
 ```
 ls -1 | wc -l
 ```  
-5. Get a list of the file paths using the script `/cbica/projects/pncNmf/n1396_t1NMF/scripts/GetFilePaths_jacobian.sh` on CBICA.  
+5. Get a list of the file paths using the script [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/GetFilePaths_jacobian.sh`]() on CBICA.  
    a. Make sure the bblids are in the same order as the CT NMF results.  
-6. Apply the NMF weights to the images using the function `calculateComponentWeightedAverageNIFTI.m` This function requires:  
+6. Apply the NMF weights to the images using the function [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/calculateComponentWeightedAverageNIFTI.m`]() This function requires:  
    a. `dataList` = a list of paths to the images you want to weight (e.g., Jacobian or Ravens),  
    b. `resultsDir` = the directory for the CT NMF results, and  
    c. `numBases` = the CT NMF component solution number of interest (e.g., 18)  
@@ -322,6 +326,7 @@ matlab -nodesktop
 ```
 addpath('/sbia/sbiasfw/external/matlab/extras/nifti/20130306/')
 ```  
+The files in '/sbia/sbiasfw/external/matlab/extras/nifti/20130306/' are located in GitHub here: [matlabFiles](https://github.com/PennBBL/pncNMF/tree/master/matlabFiles)  
 This example will apply the CT weights to the Jacobian images:  
 ```
 calculateComponentWeightedAverageNIFTI('/cbica/projects/pncNmf/n1396_t1NMF/subjectData/n1396_JacobianPaths.csv','/cbica/projects/pncNmf/n1396_t1NMF/results/CT/',18)
@@ -336,17 +341,16 @@ calculateComponentWeightedAverageNIFTI('/cbica/projects/pncNmf/n1396_t1NMF/subje
 scp -r cmpWeightedAverageNumBases_18_ravens.csv 
 username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/subjectData/
 ```  
-9. Merge the datafile with the subject-level data of interest:  
+9. Merge the datafile with the subject-level data of interest (see script [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/ExampleDataPrep.R`]() for example code).    
    a. Load the output `cmpWeightedAverageNumBases_18_ravens.csv` in R.  
    b. Shorten the first variable (full path) to scanid only.  
    c. Rename the variables.  
    d. Make the new variables numeric.  
    e. Merge with the subject level data and save.  
-For example commands, see sections "Prepare Jacobian Data" and "Prepare 18 Ravens Components Data" in `/data/jux/BBL/projects/pncT1AcrossDisorder/scripts/pncT1Bifactors/DataPrep_T1Bifactors.R`  
 
 ## Make a Single Figure with Multiple NMF Components  
 
-1. Threshold and binarize each image using the scripts `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/ThresholdBinarizeCtNMF.sh` and `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/ThresholdBinarizeRavensNMF.sh` These scripts will:  
+1. Threshold and binarize each image using the scripts [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/ThresholdBinarizeCtNMF.sh`]() and [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/ThresholdBinarizeRavensNMF.sh`]() These scripts will:  
    a. Threshold each `Basis_*.nii` image output from the NMF analyses at .004 (this threshold value was recommended by Aris).  
    b. Binarize these thresholded images and save separately.  
    c. Thresholding and binarizing have to be done separately because we need both thresholded only images and thresholded/binarized images.  
@@ -369,7 +373,7 @@ mkdir /data/jux/BBL/projects/pncNmf/results/Ravens/Threshold004Bin
 ```
 ./ThresholdBinarizeRavensNMF.sh
 ```  
-2. Use the matlab function: `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/returnNumberOfNeighboorhoods.m` to remove small clusters.  
+2. Use the matlab function: [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/returnNumberOfNeighboorhoods.m`]() to remove small clusters.  
    a. The input needs to be the thresholded (.004) and binarized images from `/Threshold004Bin`.  
    b. You may have to try several different thresholds to make sure it is not cutting out the main clusters (200, 300, and 400 are reasonable to try).  
      NOTE: 400 was used for Pehlivanova et al., 2018 and Nassar et al., 2018.  
@@ -392,7 +396,7 @@ mkdir /data/jux/BBL/projects/pncNmf/results/CT/NeighborThresh400
 ```
 mv *_thr004Bin_NeighborThr400.nii.gz /data/jux/BBL/projects/pncNmf/results/CT/NeighborThresh400
 ```  
-3. Mask the thresholded (.004) images by the masks you just created using the scripts `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/MaskByNeighborThr400_ct.sh` and `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/MaskByNeighborThr400_ravens.sh`  
+3. Mask the thresholded (.004) images by the masks you just created using the scripts [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/MaskByNeighborThr400_ct.sh`]() and [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/MaskByNeighborThr400_ravens.sh`]()  
 ```
 mkdir /data/jux/BBL/projects/pncNmf/results/CT/MaskedByNeighborThresh400
 ```  
@@ -405,7 +409,7 @@ mkdir /data/jux/BBL/projects/pncNmf/results/Ravens/MaskedByNeighborThresh400
 ```
 ./MaskByNeighborThr400_ravens.sh
 ```  
-4. Warp the masked image into 2mm MNI space for loading in caret using the scripts `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/WarpThr400ToMNI_ct.sh` and `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/WarpThr400ToMNI_ravens.sh`  
+4. Warp the masked image into 2mm MNI space for loading in caret using the scripts [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/WarpThr400ToMNI_ct.sh`]() and [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/WarpThr400ToMNI_ravens.sh`]()  
 ```
 mkdir /data/jux/BBL/projects/pncNmf/results/CT/MaskedByNeighborThresh400_WarpedToMNI
 ```  
@@ -435,11 +439,11 @@ fslview /data/jux/BBL/projects/pncNmf/results/CT/n1396_18CtNmfComponentsMerged.n
 ```
 fslview /data/jux/BBL/projects/pncNmf/results/Ravens/n1396_26RavensNmfComponentsMerged.nii.gz
 ```  
-7. Warp and binarize the mask using the script `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/WarpBinMask.sh`  
+7. Warp and binarize the mask using the script [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/WarpBinMask.sh`]()  
 ```
 ./WarpBinMask.sh
 ```  
-8. Use the script `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/CompositeNmfBrainImage.R` to assign a p-value or t-value to each component for loading into caret.  
+8. Use the script [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/CompositeCtNmfBrainImage.R`]() or [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/CompositeRavensNmfBrainImage.R`]() to assign a p-value or t-value to each component for loading into caret.  
    NOTE: You will need to run a lm or gam model to see which NMF components you want to plot. This example script was made for the T1Bifactors project.  
 9. Look at the output  
 ```
@@ -473,6 +477,6 @@ get /data/jux/BBL/projects/pncNmf/tablesFigures/CtNmfSignificantComponents.nii.g
 ```
 get /data/jux/BBL/projects/pncNmf/tablesFigures/RavensNmfSignificantComponents.nii.gz
 ```  
-11. Load the file `CtNmfSignificantComponents.nii.gz` or `RavensNmfSignificantComponents.nii.gz` in Caret as described in this tutorial: https://github.com/PennBBL/tutorials/wiki/Caret-Images Use the same settings in Caret, except:  
+11. Load the file `CtNmfSignificantComponents.nii.gz` or `RavensNmfSignificantComponents.nii.gz` in Caret as described in the [Caret Images tutorial](https://github.com/PennBBL/tutorials/wiki/Caret-Images) Use the same settings in Caret, except:  
     a. Make Pos Min/Max = 2 and 4.0 (or whatever your t-value ranges is)  
     b. Display mode = Positive  
