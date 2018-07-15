@@ -4,10 +4,10 @@ Author: Antonia Kaczkurkin    |    Date: 05/16/2018     |     Replicator: Anup S
 To implement non-negative matrix factorization (NMF), an advanced multivariate analysis technique for identifying brain regions that co-vary across individuals in a consistent way ([Sotiras et. al 2015](https://www.sciencedirect.com/science/article/pii/S1053811914009756?via%3Dihub), [Sotiras et. al 2017](http://www.pnas.org/content/114/13/3527)).
 
 ## Published Examples
-Nassar,† R., Kaczkurkin,† A. N., Xia, C., Sotiras, A., Pehlivanova, M., Moore, T. M., Garcia de La Garza, A., Roalf, D. R., Rosen, A., Lorch, S., Ruparel, K., Shinohara, R. T., Davatzikos, C., Gur, R. C., Gur, R. E., & Satterthwaite, T. D. (2018). Gestational age is dimensionally associated with structural brain network abnormalities across development. Cerebral Cortex.  
+Nassar,† R., Kaczkurkin,† A. N., Xia, C., Sotiras, A., Pehlivanova, M., Moore, T. M., Garcia de La Garza, A., Roalf, D. R., Rosen, A., Lorch, S., Ruparel, K., Shinohara, R. T., Davatzikos, C., Gur, R. C., Gur, R. E., & Satterthwaite, T. D. (2018). [Gestational age is dimensionally associated with structural brain network abnormalities across development.](https://academic.oup.com/cercor/advance-article-abstract/doi/10.1093/cercor/bhy091/4980862?redirectedFrom=fulltext) Cerebral Cortex.  
 †Denotes shared first authorship and equal contribution
 
-Pehlivanova, M., Wolf, D. H., Sotiras, A., Kaczkurkin, A. N., Moore, T. M., Ciric, R., Cook, P. A., Garcia de La Garza, A., Rosen, A., Ruparel, K., Sharma, A., Shinohara, R. T., Roalf, D. R., Gur, R. C., Davatzikos, C., Gur, R. E., Kable,^ J. W., & Satterthwaite,^ T. D. (2018). Diminished cortical thickness is associated with impulsive choice in adolescence. Journal of Neuroscience.  
+Pehlivanova, M., Wolf, D. H., Sotiras, A., Kaczkurkin, A. N., Moore, T. M., Ciric, R., Cook, P. A., Garcia de La Garza, A., Rosen, A., Ruparel, K., Sharma, A., Shinohara, R. T., Roalf, D. R., Gur, R. C., Davatzikos, C., Gur, R. E., Kable,^ J. W., & Satterthwaite,^ T. D. (2018). [Diminished cortical thickness is associated with impulsive choice in adolescence.](http://www.jneurosci.org/content/early/2018/02/12/JNEUROSCI.2200-17.2018) Journal of Neuroscience.  
 ^ Denotes shared last authorship
 
 ## Data Freeze  
@@ -200,7 +200,7 @@ scp percentageImprovementRecError_Ravens.png username@chead.uphs.upenn.edu:/data
   b. Look at the gradient plot (`reconstructionErrorGradient_CT.png` or `reconstructionErrorGradient_Ravens.png`). The aim is to find the "elbow" of the plot, i.e., when the change seems to saturate. This is your ideal number of components.  
   c. NOTE: We chose the following final component solutions for each modality:  
     1. CT: 18 (After consulting with Aris, we chose the 18-component solution based on the reconstruction error figures and on a split-half reproducibility analysis. It is also consistent with [Sotiras et. al 2017](http://www.pnas.org/content/114/13/3527)).  
-    2. Ravens: 26 (After consulting with Aris, we chose the 26-component solution based on the reconstruction error figures and on a split-half reproducibility analysis. It is also consistent with [Nassar, Kaczkurkin, et al., 2018](https://www.ncbi.nlm.nih.gov/pubmed/29688290)).  
+    2. Ravens: 26 (After consulting with Aris, we chose the 26-component solution based on the reconstruction error figures and on a split-half reproducibility analysis. It is also consistent with [Nassar, Kaczkurkin, et al., 2018](https://academic.oup.com/cercor/advance-article-abstract/doi/10.1093/cercor/bhy091/4980862?redirectedFrom=fulltext)).  
 
 ## Format the Output
 1. Once you've decided on the ideal component number, use the scripts [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/formatNmfData_CT.m`](https://github.com/PennBBL/pncNMF/blob/master/cbicaFiles/formatNmfData_CT.m) and [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/formatNmfData_Ravens.m`](https://github.com/PennBBL/pncNMF/blob/master/cbicaFiles/formatNmfData_Ravens.m) to convert the .mat output to a .csv file where each column equals one component and each row equals a subject.  
@@ -449,7 +449,7 @@ mkdir /data/jux/BBL/projects/pncNmf/results/Ravens/Threshold004Bin
 2. Use the matlab function: [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/returnNumberOfNeighboorhoods.m`](https://github.com/PennBBL/pncNMF/blob/master/returnNumberOfNeighboorhoods.m) to remove small clusters.  
    a. The input needs to be the thresholded (.004) and binarized images from `/Threshold004Bin`.  
    b. You may have to try several different thresholds to make sure it is not cutting out the main clusters (200, 300, and 400 are reasonable to try).  
-     NOTE: 400 was used for Pehlivanova et al., 2018 and Nassar et al., 2018.  
+     NOTE: 400 was used for [Pehlivanova et al., 2018](http://www.jneurosci.org/content/early/2018/02/12/JNEUROSCI.2200-17.2018) and [Nassar, Kaczkurkin et al., 2018](https://academic.oup.com/cercor/advance-article-abstract/doi/10.1093/cercor/bhy091/4980862?redirectedFrom=fulltext).  
    c. This produces a binary mask with the remaining clusters.  
    d. First, copy the function `returnNumberOfNeighboorhoods.m` from `scripts/` to your results folder `/Threshold004Bin`  
 ```
@@ -512,12 +512,12 @@ fslview /data/jux/BBL/projects/pncNmf/results/CT/n1396_18CtNmfComponentsMerged.n
 ```
 fslview /data/jux/BBL/projects/pncNmf/results/Ravens/n1396_26RavensNmfComponentsMerged.nii.gz
 ```  
-7. Warp and binarize the mask using the script [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/WarpBinMask.sh`]()  
+7. Warp and binarize the mask using the script [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/WarpBinMask.sh`](https://github.com/PennBBL/pncNMF/blob/master/WarpBinMask.sh)  
 ```
 ./WarpBinMask.sh
 ```  
 8. Use the script [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/CompositeCtNmfBrainImage.R`](https://github.com/PennBBL/pncNMF/blob/master/CompositeCtNmfBrainImage.R) or [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/CompositeRavensNmfBrainImage.R`](https://github.com/PennBBL/pncNMF/blob/master/CompositeRavensNmfBrainImage.R) to assign a p-value or t-value to each component for loading into caret.  
-   NOTE: You will need to run a lm or gam model to see which NMF components you want to plot. This example script was made for the T1Bifactors project.  
+   NOTE: You will need to run a lm or gam model to see which NMF components you want to plot.    
 9. Look at the output  
 ```
 cd /data/jux/BBL/projects/pncNmf/tablesFigures/CT
@@ -551,5 +551,5 @@ get /data/jux/BBL/projects/pncNmf/tablesFigures/CtNmfSignificantComponents.nii.g
 get /data/jux/BBL/projects/pncNmf/tablesFigures/RavensNmfSignificantComponents.nii.gz
 ```  
 11. Load the file `CtNmfSignificantComponents.nii.gz` or `RavensNmfSignificantComponents.nii.gz` in Caret as described in the [Caret Images tutorial](https://github.com/PennBBL/tutorials/wiki/Caret-Images) Use the same settings in Caret, except:  
-    a. Make Pos Min/Max = 2 and 4.0 (or whatever your t-value ranges is)  
+    a. Make Pos Min/Max = 2 and 4.0 (or whatever your t-value range is)  
     b. Display mode = Positive  
