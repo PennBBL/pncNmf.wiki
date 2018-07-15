@@ -407,7 +407,7 @@ cd /data/jux/BBL/projects/pncNmf/results/Ravens
 ```
 fslview /data/jux/BBL/studies/pnc/template/pnc_template_brain_2mm.nii.gz $(for i in {1..26}; do echo `ls Basis_${i}.nii ` -b 0.004,0.04 -l Hot ; done) &
 ```  
-5. Warp your NMF component .nii files into MNI space for caret:
+5. Warp your NMF component .nii files into MNI space for caret:  
    a. Use the scripts [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/WarpEachToMNI_CT.sh`](https://github.com/PennBBL/pncNMF/blob/master/WarpEachToMNI_CT.sh) and [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/WarpEachToMNI_Ravens.sh`](https://github.com/PennBBL/pncNMF/blob/master/WarpEachToMNI_Ravens.sh)  
 6. Use sftp to download the MNI space files to the local computer (the files will be in Machintosh HD/Users/username or look for them in "All My Files").  
 ```
