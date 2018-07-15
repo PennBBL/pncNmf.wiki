@@ -64,7 +64,7 @@ Below are the steps for how the final NMF components in the data freeze were der
 /data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/t1struct/n1396_ravensMask_thr01_2mm.nii.gz
 ```  
 
-## NMF Analyses
+## Run NMF Decomposition
 
 1. Look for missing data using the scripts, [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/FindMissingCt.sh`](https://github.com/PennBBL/pncNMF/blob/master/FindMissingCt.sh) and [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/FindMissingRavens.sh`](https://github.com/PennBBL/pncNMF/blob/master/FindMissingRavens.sh)  
   a. This script will output a file in subjectData only if missing data is found.  
@@ -166,7 +166,7 @@ matlab -nodesktop
 ```
 addpath('/sbia/sbiasfw/external/matlab/extras/nifti/20130306/')
 ```  
-The files in '/sbia/sbiasfw/external/matlab/extras/nifti/20130306/' are located in GitHub here: [matlabFiles](https://github.com/PennBBL/pncNMF/tree/master/matlabFiles)
+The files in `/sbia/sbiasfw/external/matlab/extras/nifti/20130306/` are located in GitHub here: [matlabFiles](https://github.com/PennBBL/pncNMF/tree/master/matlabFiles)
 ```
 calcRecError_CT
 ```  
@@ -175,7 +175,7 @@ OR
 calcRecError_Ravens
 ```  
 2. The script will run for a few minutes and then the reconstruction error figures will be saved as .png files in the folder: `/cbica/projects/pncNmf/n1396_t1NMF/figures`  
-3. Move the gradient figures to chead:  
+3. Move the figures to chead:  
 ```
 scp reconstructionError_CT.png username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/tablesFigures
 ```  
@@ -200,7 +200,7 @@ scp percentageImprovementRecError_Ravens.png username@chead.uphs.upenn.edu:/data
   b. Look at the gradient plot (`reconstructionErrorGradient_CT.png` or `reconstructionErrorGradient_Ravens.png`). The aim is to find the "elbow" of the plot, i.e., when the change seems to saturate. This is your ideal number of components.  
   c. NOTE: We chose the following final component solutions for each modality:  
     1. CT: 18 (After consulting with Aris, we chose the 18-component solution based on the reconstruction error figures and on a split-half reproducibility analysis. It is also consistent with Aris' PNAS paper).  
-    2. Ravens: 26 (After consulting with Aris, we chose the 26-component solution based on the reconstruction error figures and on a split-half reproducibility analysis. It is also consistent with the pncPreterm paper).  
+    2. Ravens: 26 (After consulting with Aris, we chose the 26-component solution based on the reconstruction error figures and on a split-half reproducibility analysis. It is also consistent with the [pncPreterm paper](https://github.com/PennBBL/pncPreterm)).  
 
 ## Format the Output
 1. Once you've decided on the ideal component number, use the scripts [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/formatNmfData_CT.m`](https://github.com/PennBBL/pncNMF/blob/master/cbicaFiles/formatNmfData_CT.m) and [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/formatNmfData_Ravens.m`](https://github.com/PennBBL/pncNMF/blob/master/cbicaFiles/formatNmfData_Ravens.m) to convert the .mat output to a .csv file where each column equals one component and each row equals a subject.  
