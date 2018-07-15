@@ -326,7 +326,7 @@ matlab -nodesktop
 ```
 addpath('/sbia/sbiasfw/external/matlab/extras/nifti/20130306/')
 ```  
-The files in '/sbia/sbiasfw/external/matlab/extras/nifti/20130306/' are located in GitHub here: [matlabFiles](https://github.com/PennBBL/pncNMF/tree/master/matlabFiles)  
+The files in `/sbia/sbiasfw/external/matlab/extras/nifti/20130306/` are located in GitHub here: [matlabFiles](https://github.com/PennBBL/pncNMF/tree/master/matlabFiles)  
 This example will apply the CT weights to the Jacobian images:  
 ```
 calculateComponentWeightedAverageNIFTI('/cbica/projects/pncNmf/n1396_t1NMF/subjectData/n1396_JacobianPaths.csv','/cbica/projects/pncNmf/n1396_t1NMF/results/CT/',18)
@@ -338,8 +338,7 @@ calculateComponentWeightedAverageNIFTI('/cbica/projects/pncNmf/n1396_t1NMF/subje
 7. The output will be saved here: `/cbica/projects/pncNmf/n1396_t1NMF/results/CT/NumBases18/cmpWeightedAverageNumBases_18.csv`  
 8. Copy the output back to chead  
 ```
-scp -r cmpWeightedAverageNumBases_18_ravens.csv 
-username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/subjectData/
+scp -r cmpWeightedAverageNumBases_18_ravens.csv username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/subjectData/
 ```  
 9. Merge the datafile with the subject-level data of interest (see script [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/ExampleDataPrep.R`](https://github.com/PennBBL/pncNMF/blob/master/ExampleDataPrep.R) for example code).    
    a. Load the output `cmpWeightedAverageNumBases_18_ravens.csv` in R.  
