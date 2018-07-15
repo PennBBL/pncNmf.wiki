@@ -251,7 +251,7 @@ scp n1396_Nmf26Bases_Ravens_bblids.csv username@chead.uphs.upenn.edu:/data/jux/B
 2. Run NMF as usual on the train and test sets separately for the ideal component number only (e.g., 18 for CT or 26 for Ravens). Use the scripts [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/GetFilePaths_train.sh`](https://github.com/PennBBL/pncNMF/blob/master/cbicaFiles/GetFilePaths_train.sh) and [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/GetFilePaths_test.sh`](https://github.com/PennBBL/pncNMF/blob/master/cbicaFiles/GetFilePaths_test.sh) to pull the paths for the train or test datasets. The scripts for running NMF on the CT data are: [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/Run_NMF_CT_train.sh`](https://github.com/PennBBL/pncNMF/blob/master/cbicaFiles/Run_NMF_CT_train.sh) and [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/Run_NMF_CT_test.sh`](https://github.com/PennBBL/pncNMF/blob/master/cbicaFiles/Run_NMF_CT_test.sh) or for Ravens data: [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/Run_NMF_Ravens_train.sh`](https://github.com/PennBBL/pncNMF/blob/master/cbicaFiles/Run_NMF_Ravens_train.sh) and [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/Run_NMF_Ravens_test.sh`](https://github.com/PennBBL/pncNMF/blob/master/cbicaFiles/Run_NMF_Ravens_test.sh)
 3. Calculate the reproducibility between the train and test sets.  
    a. First, check that the figure paths and names are specified correctly in [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/evaluateReproducibility_ct.m`](https://github.com/PennBBL/pncNMF/blob/master/cbicaFiles/evaluateReproducibility_ct.m) or [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/evaluateReproducibility_ravens.m`](https://github.com/PennBBL/pncNMF/blob/master/cbicaFiles/evaluateReproducibility_ravens.m)  
-   b. Second, the `evaluateReproducibility` script requires the following function scripts be saved in the same folder: [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/clustering_adjustedRand_fast.m`](https://github.com/PennBBL/pncNMF/blob/master/cbicaFiles/clustering_adjustedRand_fast.m) and [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/Hungarian.m`](https://github.com/PennBBL/pncNMF/blob/master/cbicaFiles/Hungarian.m)  
+   b. Second, the `evaluateReproducibility` script requires the following function scripts be saved in the same folder (you don't need to change anything in these functions): [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/clustering_adjustedRand_fast.m`](https://github.com/PennBBL/pncNMF/blob/master/cbicaFiles/clustering_adjustedRand_fast.m) and [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/Hungarian.m`](https://github.com/PennBBL/pncNMF/blob/master/cbicaFiles/Hungarian.m)  
 4. To run:  
 ```
 ssh username@cbica-cluster.uphs.upenn.edu
@@ -268,7 +268,7 @@ matlab -nodesktop
 ```
 addpath('/sbia/sbiasfw/external/matlab/extras/nifti/20130306/')
 ```  
-The files in '/sbia/sbiasfw/external/matlab/extras/nifti/20130306/' are located in GitHub here: [matlabFiles](https://github.com/PennBBL/pncNMF/tree/master/matlabFiles)
+The files in `/sbia/sbiasfw/external/matlab/extras/nifti/20130306/` are located in GitHub here: [matlabFiles](https://github.com/PennBBL/pncNMF/tree/master/matlabFiles)
 ```
 [meanInner,medianInner,ARI,sortedBasisNum] = evaluateReproducibility_ct('/cbica/projects/pncNmf/n1396_t1NMF/results/CT_train','/cbica/projects/pncNmf/n1396_t1NMF/results/CT_test')
 ```  
