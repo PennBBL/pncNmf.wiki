@@ -14,15 +14,12 @@ Pehlivanova, M., Wolf, D. H., Sotiras, A., Kaczkurkin, A. N., Moore, T. M., Ciri
 
 The final NMF components are in the data freeze folder.  
   
-1. The 18 CT NMF components are here:  
+1. There are 18 CT NMF components and 26 Ravens NMF components. There are located here:  
 ```
-/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/t1struct/n1396_Nmf18Bases_CT_bblids.csv
+/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/nmf/
 ```  
-2. The 26 Ravens NMF components are here:  
-```
-/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/t1struct/n1396_Nmf26Bases_Ravens_bblids.csv
-```  
-3. Merge the NMF components with your subject-level data of interest for your individual project.  
+2. Merge the NMF components from `n1396_Nmf18Bases_CT_bblids.csv` or `n1396_Nmf26Bases_Ravens_bblids.csv` with your subject-level data of interest for your individual project.  
+3. The component maps for visualization are in the same folder. They have names like `CtNMF1.nii`. There are also maps that have been transformed to MNI space for loading into Caret (e.g., `CtNMF1_mni2mm.nii`).
 
 Below are the steps for how the final NMF components in the data freeze were derived.  
 
