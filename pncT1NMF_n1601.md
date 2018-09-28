@@ -282,7 +282,7 @@ OR
    NOTE: Previously, Aris was using only the average value between matched components to evaluate reproducibility. This has the disadvantage that the values usually decrease as the number of components increases. Thus, his script also now calculates the Adjusted Rand Index between clustering results obtained from the NMF components (he derives a hard clustering solution by using a winner takes all strategy). This index is adjusted for the chance grouping of elements, thus being insensitive to the number of components used.  
 
 ## Apply CT NMF Weights to the Jacobian or Ravens Images  
-For slightly modified steps for the new Jacobian images, see the next [section]().  
+For slightly modified steps for the new Jacobian images, see the next [section](https://github.com/PennBBL/pncT1NMF_n1601/wiki/pncT1NMF_n1601#apply-ct-nmf-weights-to-the-new-jacobian-images).  
 1. On chead, use the script [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/ResliceDownsampleSmooth_Jacobian.sh`](https://github.com/PennBBL/pncNMF/blob/master/ResliceDownsampleSmooth_Jacobian.sh) which will:  
    a. Reslice the Jacobian images to 2mm isotropic with antsapplytransforms (this also downsamples the images to 2mm)  
    b. Smooth the images (2mm FWHM) using fslmaths  
@@ -346,15 +346,15 @@ scp -r cmpWeightedAverageNumBases_18_ravens.csv username@chead.uphs.upenn.edu:/d
    e. Merge with the subject level data and save.  
 
 ## Apply CT NMF Weights to the New Jacobian Images  
-1. On chead, use the script [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/NewJacobianPaths.sh`]() which will save a text file of the paths to the new Jacobian images.  
+1. On chead, use the script [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/NewJacobianFilenames.sh`]() which will save a text file of the file names of the new Jacobian images.  
 2. Zip the files  
 ```
 cd /data/joy/BBL/studies/pnc/processedData/structural/scaledJacobians  
 ```  
 ```
-tar -cvf n1396_NewJacobians.tar.gz -T /data/jux/BBL/projects/pncNmf/subjectData/n1396_NewJacobianPaths.csv  
+tar -cvf n1396_NewJacobians.tar.gz -T /data/jux/BBL/projects/pncNmf/subjectData/n1396_NewJacobianFilenames.csv  
 ```  
-3. Copy the downsampled/smoothed files to CBICA
+3. Copy the files to CBICA
 ```
 scp -r username@chead.uphs.upenn.edu:/data/joy/BBL/studies/pnc/processedData/structural/scaledJacobians/n1396_NewJacobians.tar.gz /cbica/projects/pncNmf/n1396_t1NMF/images/NewJacobians  
 ```  
