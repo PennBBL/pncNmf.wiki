@@ -281,7 +281,8 @@ OR
    a. You want to see a high ARI for your chosen cluster solution. The actual ARI numbers for each solution (2-30, evens) are printed out on the command line after the `evaluateReproducibility` script is done running. Take a screen shot of these ARIs for reference later.  
    NOTE: Previously, Aris was using only the average value between matched components to evaluate reproducibility. This has the disadvantage that the values usually decrease as the number of components increases. Thus, his script also now calculates the Adjusted Rand Index between clustering results obtained from the NMF components (he derives a hard clustering solution by using a winner takes all strategy). This index is adjusted for the chance grouping of elements, thus being insensitive to the number of components used.  
 
-## Apply CT NMF Weights To Jacobian or Ravens Images  
+## Apply CT NMF Weights to the Jacobian or Ravens Images  
+For slightly modified steps for the new Jacobian images, see the next [section]().  
 1. On chead, use the script [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/ResliceDownsampleSmooth_Jacobian.sh`](https://github.com/PennBBL/pncNMF/blob/master/ResliceDownsampleSmooth_Jacobian.sh) which will:  
    a. Reslice the Jacobian images to 2mm isotropic with antsapplytransforms (this also downsamples the images to 2mm)  
    b. Smooth the images (2mm FWHM) using fslmaths  
@@ -344,7 +345,7 @@ scp -r cmpWeightedAverageNumBases_18_ravens.csv username@chead.uphs.upenn.edu:/d
    d. Make the new variables numeric.  
    e. Merge with the subject level data and save.  
 
-## Apply CT NMF Weights To the new Jacobian Images  
+## Apply CT NMF Weights to the New Jacobian Images  
 1. On chead, use the script [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/NewJacobianPaths.sh`]() which will save a text file of the paths to the new Jacobian images.  
 2. Zip the files  
 ```
@@ -367,10 +368,10 @@ rm n1396_NewJacobians.tar.gz
 ```
 ls -1 | wc -l
 ```  
-5. Get a list of the file paths using the script [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/GetFilePaths_jacobian.sh`](https://github.com/PennBBL/pncNMF/blob/master/cbicaFiles/GetFilePaths_jacobian.sh) on CBICA.  
+5. Get a list of the file paths using the script [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/GetFilePaths_newJacobians.sh`]() on CBICA.  
    a. Make sure the bblids are in the same order as the CT NMF results.  
 6. Apply the NMF weights to the images using the function [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/calculateComponentWeightedAverageNIFTI.m`](https://github.com/PennBBL/pncNMF/blob/master/cbicaFiles/calculateComponentWeightedAverageNIFTI.m) This function requires:  
-   a. `dataList` = a list of paths to the images you want to weight (e.g., Jacobian or Ravens),  
+   a. `dataList` = a list of paths to the images you want to weight (e.g., new Jacobian),  
    b. `resultsDir` = the directory for the CT NMF results, and  
    c. `numBases` = the CT NMF component solution number of interest (e.g., 18)  
 Call the function in this format: `calculateComponentWeightedAverageNIFTI(dataList,resultsDir,numBases)`  
@@ -385,13 +386,9 @@ matlab -nodesktop
 addpath('/sbia/sbiasfw/external/matlab/extras/nifti/20130306/')
 ```  
 The files in `/sbia/sbiasfw/external/matlab/extras/nifti/20130306/` are located in GitHub here: [matlabFiles](https://github.com/PennBBL/pncNMF/tree/master/matlabFiles)  
-This example will apply the CT weights to the Jacobian images:  
+This example will apply the CT weights to the new Jacobian images:  
 ```
-calculateComponentWeightedAverageNIFTI('/cbica/projects/pncNmf/n1396_t1NMF/subjectData/n1396_JacobianPaths.csv','/cbica/projects/pncNmf/n1396_t1NMF/results/CT/',18)
-```  
-This example will apply the CT weights to the Raven images:  
-```
-calculateComponentWeightedAverageNIFTI('/cbica/projects/pncNmf/n1396_t1NMF/subjectData/n1396_RavensPaths.csv','/cbica/projects/pncNmf/n1396_t1NMF/results/CT/',18)
+calculateComponentWeightedAverageNIFTI('/cbica/projects/pncNmf/n1396_t1NMF/subjectData/n1396_NewJacobianPaths.csv','/cbica/projects/pncNmf/n1396_t1NMF/results/CT/',18)
 ```  
 7. The output will be saved here: `/cbica/projects/pncNmf/n1396_t1NMF/results/CT/NumBases18/cmpWeightedAverageNumBases_18.csv`  
 8. Copy the output back to chead  
