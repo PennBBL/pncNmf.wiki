@@ -344,6 +344,69 @@ scp -r cmpWeightedAverageNumBases_18_ravens.csv username@chead.uphs.upenn.edu:/d
    d. Make the new variables numeric.  
    e. Merge with the subject level data and save.  
 
+## Apply CT NMF Weights To the new Jacobian Images  
+1. On chead, use the script [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/NewJacobianPaths.sh`]() which will save a text file of the paths to the new Jacobian images.  
+2. Zip the files  
+```
+cd /data/joy/BBL/studies/pnc/processedData/structural/scaledJacobians  
+```  
+```
+tar -cvf n1396_NewJacobians.tar.gz -T /data/jux/BBL/projects/pncNmf/subjectData/n1396_NewJacobianPaths.csv  
+```  
+3. Copy the downsampled/smoothed files to CBICA
+```
+scp -r username@chead.uphs.upenn.edu:/data/joy/BBL/studies/pnc/processedData/structural/scaledJacobians/n1396_NewJacobians.tar.gz /cbica/projects/pncNmf/n1396_t1NMF/images/NewJacobians  
+```  
+4. Unzip the files, delete the tar.gz file, and check that all 1396 files were copied over
+```
+tar -xvf n1396_NewJacobians.tar.gz  
+```  
+```
+rm n1396_NewJacobians.tar.gz  
+```  
+```
+ls -1 | wc -l
+```  
+5. Get a list of the file paths using the script [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/GetFilePaths_jacobian.sh`](https://github.com/PennBBL/pncNMF/blob/master/cbicaFiles/GetFilePaths_jacobian.sh) on CBICA.  
+   a. Make sure the bblids are in the same order as the CT NMF results.  
+6. Apply the NMF weights to the images using the function [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/calculateComponentWeightedAverageNIFTI.m`](https://github.com/PennBBL/pncNMF/blob/master/cbicaFiles/calculateComponentWeightedAverageNIFTI.m) This function requires:  
+   a. `dataList` = a list of paths to the images you want to weight (e.g., Jacobian or Ravens),  
+   b. `resultsDir` = the directory for the CT NMF results, and  
+   c. `numBases` = the CT NMF component solution number of interest (e.g., 18)  
+Call the function in this format: `calculateComponentWeightedAverageNIFTI(dataList,resultsDir,numBases)`  
+NOTE: This function uses a generic output name (`cmpWeightedAverageNumBases_18.csv`). If running more than once with different input images (Jacobian and Ravens), be sure to change the output file name before running again so the prior output does not get overwritten.  
+```
+cd /cbica/projects/pncNmf/n1396_t1NMF/scripts
+```  
+```
+matlab -nodesktop
+```  
+```
+addpath('/sbia/sbiasfw/external/matlab/extras/nifti/20130306/')
+```  
+The files in `/sbia/sbiasfw/external/matlab/extras/nifti/20130306/` are located in GitHub here: [matlabFiles](https://github.com/PennBBL/pncNMF/tree/master/matlabFiles)  
+This example will apply the CT weights to the Jacobian images:  
+```
+calculateComponentWeightedAverageNIFTI('/cbica/projects/pncNmf/n1396_t1NMF/subjectData/n1396_JacobianPaths.csv','/cbica/projects/pncNmf/n1396_t1NMF/results/CT/',18)
+```  
+This example will apply the CT weights to the Raven images:  
+```
+calculateComponentWeightedAverageNIFTI('/cbica/projects/pncNmf/n1396_t1NMF/subjectData/n1396_RavensPaths.csv','/cbica/projects/pncNmf/n1396_t1NMF/results/CT/',18)
+```  
+7. The output will be saved here: `/cbica/projects/pncNmf/n1396_t1NMF/results/CT/NumBases18/cmpWeightedAverageNumBases_18.csv`  
+8. Copy the output back to chead  
+```
+scp -r cmpWeightedAverageNumBases_18_ravens.csv username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/subjectData/
+```  
+9. Merge the datafile with the subject-level data of interest (see script [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/ExampleDataPrep.R`](https://github.com/PennBBL/pncNMF/blob/master/ExampleDataPrep.R) for example code).    
+   a. Load the output `cmpWeightedAverageNumBases_18_ravens.csv` in R.  
+   b. Shorten the first variable (full path) to scanid only.  
+   c. Rename the variables.  
+   d. Make the new variables numeric.  
+   e. Merge with the subject level data and save.  
+
+
+
 ## Make Publication Quality Images in Caret  
 To generate brain images using Caret (a free, open-source, software package for structural and functional visualization of the cerebral and cerebellar cortex).  
 1. Zip the NMF component files  
