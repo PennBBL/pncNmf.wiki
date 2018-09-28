@@ -391,18 +391,16 @@ This example will apply the CT weights to the new Jacobian images:
 calculateComponentWeightedAverageNIFTI('/cbica/projects/pncNmf/n1396_t1NMF/subjectData/n1396_NewJacobianPaths.csv','/cbica/projects/pncNmf/n1396_t1NMF/results/CT/',18)
 ```  
 7. The output will be saved here: `/cbica/projects/pncNmf/n1396_t1NMF/results/CT/NumBases18/cmpWeightedAverageNumBases_18.csv`  
-8. Copy the output back to chead  
+8. Append "_newJacobian" to the filename and copy the output back to chead  
 ```
-scp -r cmpWeightedAverageNumBases_18_ravens.csv username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/subjectData/
+scp -r cmpWeightedAverageNumBases_18_newJacobian.csv username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/subjectData/
 ```  
 9. Merge the datafile with the subject-level data of interest (see script [`/data/jux/BBL/projects/pncNmf/scripts/pncNmf/ExampleDataPrep.R`](https://github.com/PennBBL/pncNMF/blob/master/ExampleDataPrep.R) for example code).    
-   a. Load the output `cmpWeightedAverageNumBases_18_ravens.csv` in R.  
+   a. Load the output `cmpWeightedAverageNumBases_18_newJacobian.csv` in R.  
    b. Shorten the first variable (full path) to scanid only.  
    c. Rename the variables.  
    d. Make the new variables numeric.  
    e. Merge with the subject level data and save.  
-
-
 
 ## Make Publication Quality Images in Caret  
 To generate brain images using Caret (a free, open-source, software package for structural and functional visualization of the cerebral and cerebellar cortex).  
