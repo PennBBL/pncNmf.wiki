@@ -132,7 +132,7 @@ scp -r username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/masks/ravensM
 10. Run NMF  
     a. First, check that the output directory for the error log files (lines 26 and 28) is correctly specified in [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/submit_script_extractBasesMT.sh`](https://github.com/PennBBL/pncNMF/blob/master/cbicaFiles/submit_script_extractBasesMT.sh)  
     b. Second, make sure your email address is correctly specified in `submit_script_extractBasesMT.sh`. On line 31, add the email address where you want to receive alerts about the script starting and finishing.  
-    c. Third, make sure the script `extractBasesMT` is saved in your scripts folder. This is a link to `/sbia/home/sotirasa/Code/Internal/BLSA-HCMA-Test/extractBasesMT` which is the code for NMF. We do not alter this code.  
+    c. Third, make sure the scripts `extractBasesMT` and `run_extractBasesMT.sh` are saved in your scripts folder. `run_extractBasesMT.sh` sets up the Matlab environment and `extractBasesMT` is a link to `/sbia/home/sotirasa/Code/Internal/BLSA-HCMA-Test/extractBasesMT` which is the code for NMF. We do not alter these scripts.  
     d. The scripts [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/Run_NMF_CT.sh`](https://github.com/PennBBL/pncNMF/blob/master/cbicaFiles/Run_NMF_CT.sh) or [`/cbica/projects/pncNmf/n1396_t1NMF/scripts/Run_NMF_Ravens.sh`](https://github.com/PennBBL/pncNMF/blob/master/cbicaFiles/Run_NMF_Ravens.sh) will run NMF. This will call `submit_script_extractBasesMT.sh` to run NMF for multiple component solutions (2-30, evens). To run the script type:  
 ```
 ./Run_NMF_CT.sh
